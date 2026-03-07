@@ -9,15 +9,12 @@ import '../../models/qr_type.dart';
 class ScanResultScreen extends StatelessWidget {
   final ScanResult result;
 
-  const ScanResultScreen({
-    super.key,
-    required this.result,
-  });
+  const ScanResultScreen({super.key, required this.result});
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    
+
     return Scaffold(
       appBar: AppBar(
         title: Text(_getTypeDisplayName(context, result.type)),
@@ -59,18 +56,14 @@ class ScanResultScreen extends StatelessWidget {
           color: Colors.green.withValues(alpha: 0.1),
           shape: BoxShape.circle,
         ),
-        child: Icon(
-          _getIconData(result.type),
-          size: 40,
-          color: Colors.green,
-        ),
+        child: Icon(_getIconData(result.type), size: 40, color: Colors.green),
       ),
     );
   }
 
   Widget _buildContent(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    
+
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -79,9 +72,9 @@ class ScanResultScreen extends StatelessWidget {
           children: [
             Text(
               l10n.content,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
             SelectableText(
@@ -96,7 +89,7 @@ class ScanResultScreen extends StatelessWidget {
 
   Widget _buildActions(BuildContext context) {
     final actions = _getActionsForType(result.type, context);
-    
+
     if (actions.isEmpty) {
       return const SizedBox.shrink();
     }
@@ -110,9 +103,7 @@ class ScanResultScreen extends StatelessWidget {
             onPressed: () => action.onPressed(context),
             icon: Icon(action.icon),
             label: Text(action.label),
-            style: ElevatedButton.styleFrom(
-              padding: const EdgeInsets.all(16),
-            ),
+            style: ElevatedButton.styleFrom(padding: const EdgeInsets.all(16)),
           ),
         );
       }).toList(),
@@ -140,7 +131,7 @@ class ScanResultScreen extends StatelessWidget {
 
   List<QuickAction> _getActionsForType(QRType type, BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    
+
     switch (type) {
       case QRType.url:
         return [
@@ -246,17 +237,17 @@ class ScanResultScreen extends StatelessWidget {
   void _copyToClipboard(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     Clipboard.setData(ClipboardData(text: result.rawValue));
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n.copiedToClipboard)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.copiedToClipboard)));
   }
 
   void _share(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     // TODO: 实现分享功能
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n.errorShareFailed)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.errorShareFailed)));
   }
 }
 

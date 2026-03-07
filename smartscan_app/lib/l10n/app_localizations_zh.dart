@@ -385,4 +385,37 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get licenses => '开源许可';
+
+  @override
+  String get rateDialogTitle => '喜欢 SmartScan 吗？';
+
+  @override
+  String get rateDialogMessage => '如果您喜欢使用 SmartScan，请花点时间为我们评分。您的反馈能帮助我们改进应用！';
+
+  @override
+  String get rateDialogNow => '立即评分';
+
+  @override
+  String get rateDialogLater => '稍后提醒';
+
+  @override
+  String get rateDialogNever => '不再询问';
+
+  @override
+  String get rateDialogOpenFailed => '无法打开应用商店';
+
+  @override
+  String get rateDialogStar1 => '我们会努力的！';
+
+  @override
+  String get rateDialogStar2 => '我们会做得更好';
+
+  @override
+  String get rateDialogStar3 => '感谢您的反馈';
+
+  @override
+  String get rateDialogStar4 => '很高兴您喜欢！';
+
+  @override
+  String get rateDialogStar5 => '太感谢了！❤️';
 }

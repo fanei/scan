@@ -390,4 +390,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get licenses => 'Licenses';
+
+  @override
+  String get rateDialogTitle => 'Enjoying SmartScan?';
+
+  @override
+  String get rateDialogMessage =>
+      'If you enjoy using SmartScan, please take a moment to rate us. Your feedback helps us improve the app!';
+
+  @override
+  String get rateDialogNow => 'Rate Now';
+
+  @override
+  String get rateDialogLater => 'Later';
+
+  @override
+  String get rateDialogNever => 'Never';
+
+  @override
+  String get rateDialogOpenFailed => 'Unable to open app store';
+
+  @override
+  String get rateDialogStar1 => 'Oh no!';
+
+  @override
+  String get rateDialogStar2 => 'We\'ll do better';
+
+  @override
+  String get rateDialogStar3 => 'Thanks for the feedback';
+
+  @override
+  String get rateDialogStar4 => 'Glad you like it!';
+
+  @override
+  String get rateDialogStar5 => 'We love you too! ❤️';
 }

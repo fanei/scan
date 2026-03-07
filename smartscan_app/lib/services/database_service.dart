@@ -5,7 +5,7 @@ import '../models/qr_type.dart';
 import '../utils/constants.dart';
 
 /// 数据库服务类
-/// 
+///
 /// 负责管理 SQLite 数据库操作
 class DatabaseService {
   static final DatabaseService _instance = DatabaseService._internal();
@@ -78,10 +78,7 @@ class DatabaseService {
   }
 
   /// 查询所有历史记录
-  Future<List<HistoryItem>> getAllHistory({
-    int? limit,
-    int? offset,
-  }) async {
+  Future<List<HistoryItem>> getAllHistory({int? limit, int? offset}) async {
     final db = await database;
     final List<Map<String, dynamic>> maps = await db.query(
       AppConstants.tableHistory,
@@ -169,7 +166,8 @@ class DatabaseService {
     final db = await database;
     await db.delete(
       AppConstants.tableHistory,
-      where: 'id = (SELECT id FROM ${AppConstants.tableHistory} ORDER BY scan_time ASC LIMIT 1)',
+      where:
+          'id = (SELECT id FROM ${AppConstants.tableHistory} ORDER BY scan_time ASC LIMIT 1)',
     );
   }
 

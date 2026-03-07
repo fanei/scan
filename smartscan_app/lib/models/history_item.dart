@@ -33,7 +33,9 @@ class HistoryItem {
       'id': id,
       'type': type.toString().split('.').last,
       'content': content,
-      'formatted_content': formattedContent != null ? jsonEncode(formattedContent) : null,
+      'formatted_content': formattedContent != null
+          ? jsonEncode(formattedContent)
+          : null,
       'scan_time': scanTime.millisecondsSinceEpoch ~/ 1000,
       'preview_image_path': previewImagePath,
     };
@@ -46,9 +48,12 @@ class HistoryItem {
       type: QRType.fromString(map['type'] as String),
       content: map['content'] as String,
       formattedContent: map['formatted_content'] != null
-          ? jsonDecode(map['formatted_content'] as String) as Map<String, dynamic>
+          ? jsonDecode(map['formatted_content'] as String)
+                as Map<String, dynamic>
           : null,
-      scanTime: DateTime.fromMillisecondsSinceEpoch((map['scan_time'] as int) * 1000),
+      scanTime: DateTime.fromMillisecondsSinceEpoch(
+        (map['scan_time'] as int) * 1000,
+      ),
       previewImagePath: map['preview_image_path'] as String?,
     );
   }

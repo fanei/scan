@@ -841,6 +841,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Licenses'**
   String get licenses;
+
+  /// No description provided for @rateDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoying SmartScan?'**
+  String get rateDialogTitle;
+
+  /// No description provided for @rateDialogMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'If you enjoy using SmartScan, please take a moment to rate us. Your feedback helps us improve the app!'**
+  String get rateDialogMessage;
+
+  /// No description provided for @rateDialogNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate Now'**
+  String get rateDialogNow;
+
+  /// No description provided for @rateDialogLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get rateDialogLater;
+
+  /// No description provided for @rateDialogNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get rateDialogNever;
+
+  /// No description provided for @rateDialogOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to open app store'**
+  String get rateDialogOpenFailed;
+
+  /// No description provided for @rateDialogStar1.
+  ///
+  /// In en, this message translates to:
+  /// **'Oh no!'**
+  String get rateDialogStar1;
+
+  /// No description provided for @rateDialogStar2.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll do better'**
+  String get rateDialogStar2;
+
+  /// No description provided for @rateDialogStar3.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for the feedback'**
+  String get rateDialogStar3;
+
+  /// No description provided for @rateDialogStar4.
+  ///
+  /// In en, this message translates to:
+  /// **'Glad you like it!'**
+  String get rateDialogStar4;
+
+  /// No description provided for @rateDialogStar5.
+  ///
+  /// In en, this message translates to:
+  /// **'We love you too! ❤️'**
+  String get rateDialogStar5;
 }
 
 class _AppLocalizationsDelegate

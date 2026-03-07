@@ -26,7 +26,7 @@ void main() {
     test('数据库实例是单例', () {
       final service1 = DatabaseService();
       final service2 = DatabaseService();
-      
+
       expect(service1, same(service2));
     });
 
@@ -47,7 +47,7 @@ void main() {
       );
 
       final id = await service.insertScanHistory(item);
-      
+
       expect(id, greaterThan(0));
     });
 
@@ -109,24 +109,30 @@ void main() {
   group('DatabaseService - 查询记录', () {
     test('查询所有记录', () async {
       // 插入测试数据
-      await service.insertScanHistory(HistoryItem(
-        id: 0,
-        type: QRType.url,
-        content: 'https://example1.com',
-        scanTime: DateTime(2026, 1, 30, 10, 0),
-      ));
-      await service.insertScanHistory(HistoryItem(
-        id: 0,
-        type: QRType.text,
-        content: 'Text 2',
-        scanTime: DateTime(2026, 1, 30, 11, 0),
-      ));
-      await service.insertScanHistory(HistoryItem(
-        id: 0,
-        type: QRType.phone,
-        content: 'tel:13800138000',
-        scanTime: DateTime(2026, 1, 30, 12, 0),
-      ));
+      await service.insertScanHistory(
+        HistoryItem(
+          id: 0,
+          type: QRType.url,
+          content: 'https://example1.com',
+          scanTime: DateTime(2026, 1, 30, 10, 0),
+        ),
+      );
+      await service.insertScanHistory(
+        HistoryItem(
+          id: 0,
+          type: QRType.text,
+          content: 'Text 2',
+          scanTime: DateTime(2026, 1, 30, 11, 0),
+        ),
+      );
+      await service.insertScanHistory(
+        HistoryItem(
+          id: 0,
+          type: QRType.phone,
+          content: 'tel:13800138000',
+          scanTime: DateTime(2026, 1, 30, 12, 0),
+        ),
+      );
 
       final history = await service.getAllHistory();
 
@@ -140,12 +146,14 @@ void main() {
     test('分页查询记录', () async {
       // 插入 10 条记录
       for (int i = 0; i < 10; i++) {
-        await service.insertScanHistory(HistoryItem(
-          id: 0,
-          type: QRType.text,
-          content: 'Text $i',
-          scanTime: DateTime(2026, 1, 30, 10, i),
-        ));
+        await service.insertScanHistory(
+          HistoryItem(
+            id: 0,
+            type: QRType.text,
+            content: 'Text $i',
+            scanTime: DateTime(2026, 1, 30, 10, i),
+          ),
+        );
       }
 
       // 第一页（前 5 条）
@@ -165,15 +173,17 @@ void main() {
     });
 
     test('根据 ID 查询记录', () async {
-      final id = await service.insertScanHistory(HistoryItem(
-        id: 0,
-        type: QRType.url,
-        content: 'https://example.com',
-        scanTime: DateTime(2026, 1, 30),
-      ));
+      final id = await service.insertScanHistory(
+        HistoryItem(
+          id: 0,
+          type: QRType.url,
+          content: 'https://example.com',
+          scanTime: DateTime(2026, 1, 30),
+        ),
+      );
 
       final item = await service.getHistoryById(id);
-      
+
       expect(item, isNotNull);
       expect(item!.id, id);
       expect(item.content, 'https://example.com');
@@ -188,35 +198,43 @@ void main() {
   group('DatabaseService - 搜索记录', () {
     setUp(() async {
       // 插入测试数据
-      await service.insertScanHistory(HistoryItem(
-        id: 0,
-        type: QRType.url,
-        content: 'https://google.com',
-        scanTime: DateTime(2026, 1, 30, 10, 0),
-      ));
-      await service.insertScanHistory(HistoryItem(
-        id: 0,
-        type: QRType.url,
-        content: 'https://github.com',
-        scanTime: DateTime(2026, 1, 30, 11, 0),
-      ));
-      await service.insertScanHistory(HistoryItem(
-        id: 0,
-        type: QRType.text,
-        content: 'Hello Google',
-        scanTime: DateTime(2026, 1, 30, 12, 0),
-      ));
-      await service.insertScanHistory(HistoryItem(
-        id: 0,
-        type: QRType.phone,
-        content: 'tel:13800138000',
-        scanTime: DateTime(2026, 1, 30, 13, 0),
-      ));
+      await service.insertScanHistory(
+        HistoryItem(
+          id: 0,
+          type: QRType.url,
+          content: 'https://google.com',
+          scanTime: DateTime(2026, 1, 30, 10, 0),
+        ),
+      );
+      await service.insertScanHistory(
+        HistoryItem(
+          id: 0,
+          type: QRType.url,
+          content: 'https://github.com',
+          scanTime: DateTime(2026, 1, 30, 11, 0),
+        ),
+      );
+      await service.insertScanHistory(
+        HistoryItem(
+          id: 0,
+          type: QRType.text,
+          content: 'Hello Google',
+          scanTime: DateTime(2026, 1, 30, 12, 0),
+        ),
+      );
+      await service.insertScanHistory(
+        HistoryItem(
+          id: 0,
+          type: QRType.phone,
+          content: 'tel:13800138000',
+          scanTime: DateTime(2026, 1, 30, 13, 0),
+        ),
+      );
     });
 
     test('搜索匹配的记录', () async {
       final results = await service.searchHistory('google');
-      
+
       expect(results.length, 2);
       expect(results.any((item) => item.content.contains('google.com')), true);
       expect(results.any((item) => item.content.contains('Google')), true);
@@ -226,7 +244,7 @@ void main() {
       final results1 = await service.searchHistory('GOOGLE');
       final results2 = await service.searchHistory('google');
       final results3 = await service.searchHistory('Google');
-      
+
       // SQLite LIKE 是大小写不敏感的
       expect(results1.length, results2.length);
       expect(results2.length, results3.length);
@@ -244,7 +262,7 @@ void main() {
 
     test('搜索数字', () async {
       final results = await service.searchHistory('138');
-      
+
       expect(results.length, 1);
       expect(results[0].content, 'tel:13800138000');
     });
@@ -253,42 +271,50 @@ void main() {
   group('DatabaseService - 按类型查询', () {
     setUp(() async {
       // 插入不同类型的记录
-      await service.insertScanHistory(HistoryItem(
-        id: 0,
-        type: QRType.url,
-        content: 'https://example1.com',
-        scanTime: DateTime(2026, 1, 30, 10, 0),
-      ));
-      await service.insertScanHistory(HistoryItem(
-        id: 0,
-        type: QRType.url,
-        content: 'https://example2.com',
-        scanTime: DateTime(2026, 1, 30, 11, 0),
-      ));
-      await service.insertScanHistory(HistoryItem(
-        id: 0,
-        type: QRType.phone,
-        content: 'tel:13800138000',
-        scanTime: DateTime(2026, 1, 30, 12, 0),
-      ));
-      await service.insertScanHistory(HistoryItem(
-        id: 0,
-        type: QRType.text,
-        content: 'Some text',
-        scanTime: DateTime(2026, 1, 30, 13, 0),
-      ));
+      await service.insertScanHistory(
+        HistoryItem(
+          id: 0,
+          type: QRType.url,
+          content: 'https://example1.com',
+          scanTime: DateTime(2026, 1, 30, 10, 0),
+        ),
+      );
+      await service.insertScanHistory(
+        HistoryItem(
+          id: 0,
+          type: QRType.url,
+          content: 'https://example2.com',
+          scanTime: DateTime(2026, 1, 30, 11, 0),
+        ),
+      );
+      await service.insertScanHistory(
+        HistoryItem(
+          id: 0,
+          type: QRType.phone,
+          content: 'tel:13800138000',
+          scanTime: DateTime(2026, 1, 30, 12, 0),
+        ),
+      );
+      await service.insertScanHistory(
+        HistoryItem(
+          id: 0,
+          type: QRType.text,
+          content: 'Some text',
+          scanTime: DateTime(2026, 1, 30, 13, 0),
+        ),
+      );
     });
 
     test('查询 URL 类型', () async {
       final results = await service.getHistoryByType(QRType.url);
-      
+
       expect(results.length, 2);
       expect(results.every((item) => item.type == QRType.url), true);
     });
 
     test('查询电话类型', () async {
       final results = await service.getHistoryByType(QRType.phone);
-      
+
       expect(results.length, 1);
       expect(results[0].type, QRType.phone);
     });
@@ -300,7 +326,7 @@ void main() {
 
     test('按类型查询结果按时间排序', () async {
       final results = await service.getHistoryByType(QRType.url);
-      
+
       expect(results.length, 2);
       // 最新的在前
       expect(results[0].content, 'https://example2.com');
@@ -310,12 +336,14 @@ void main() {
 
   group('DatabaseService - 删除记录', () {
     test('删除单条记录', () async {
-      final id = await service.insertScanHistory(HistoryItem(
-        id: 0,
-        type: QRType.url,
-        content: 'https://example.com',
-        scanTime: DateTime(2026, 1, 30),
-      ));
+      final id = await service.insertScanHistory(
+        HistoryItem(
+          id: 0,
+          type: QRType.url,
+          content: 'https://example.com',
+          scanTime: DateTime(2026, 1, 30),
+        ),
+      );
 
       final count1 = await service.getHistoryCount();
       expect(count1, 1);
@@ -338,12 +366,14 @@ void main() {
     test('清空所有记录', () async {
       // 插入多条记录
       for (int i = 0; i < 5; i++) {
-        await service.insertScanHistory(HistoryItem(
-          id: 0,
-          type: QRType.text,
-          content: 'Text $i',
-          scanTime: DateTime(2026, 1, 30, 10, i),
-        ));
+        await service.insertScanHistory(
+          HistoryItem(
+            id: 0,
+            type: QRType.text,
+            content: 'Text $i',
+            scanTime: DateTime(2026, 1, 30, 10, i),
+          ),
+        );
       }
 
       final count1 = await service.getHistoryCount();
@@ -373,12 +403,14 @@ void main() {
 
     test('插入记录后计数增加', () async {
       for (int i = 0; i < 10; i++) {
-        await service.insertScanHistory(HistoryItem(
-          id: 0,
-          type: QRType.text,
-          content: 'Text $i',
-          scanTime: DateTime(2026, 1, 30),
-        ));
+        await service.insertScanHistory(
+          HistoryItem(
+            id: 0,
+            type: QRType.text,
+            content: 'Text $i',
+            scanTime: DateTime(2026, 1, 30),
+          ),
+        );
       }
 
       final count = await service.getHistoryCount();
@@ -386,18 +418,22 @@ void main() {
     });
 
     test('删除记录后计数减少', () async {
-      final id1 = await service.insertScanHistory(HistoryItem(
-        id: 0,
-        type: QRType.text,
-        content: 'Text 1',
-        scanTime: DateTime(2026, 1, 30),
-      ));
-      final id2 = await service.insertScanHistory(HistoryItem(
-        id: 0,
-        type: QRType.text,
-        content: 'Text 2',
-        scanTime: DateTime(2026, 1, 30),
-      ));
+      final id1 = await service.insertScanHistory(
+        HistoryItem(
+          id: 0,
+          type: QRType.text,
+          content: 'Text 1',
+          scanTime: DateTime(2026, 1, 30),
+        ),
+      );
+      final id2 = await service.insertScanHistory(
+        HistoryItem(
+          id: 0,
+          type: QRType.text,
+          content: 'Text 2',
+          scanTime: DateTime(2026, 1, 30),
+        ),
+      );
 
       final count1 = await service.getHistoryCount();
       expect(count1, 2);
@@ -414,12 +450,14 @@ void main() {
 
       // 插入大量记录（假设最大限制是 1000）
       for (int i = 0; i < 1001; i++) {
-        await service.insertScanHistory(HistoryItem(
-          id: 0,
-          type: QRType.text,
-          content: 'Text $i',
-          scanTime: DateTime(2026, 1, 30),
-        ));
+        await service.insertScanHistory(
+          HistoryItem(
+            id: 0,
+            type: QRType.text,
+            content: 'Text $i',
+            scanTime: DateTime(2026, 1, 30),
+          ),
+        );
       }
 
       final isFull2 = await service.isHistoryFull();
@@ -430,24 +468,30 @@ void main() {
   group('DatabaseService - 删除最旧记录', () {
     test('删除最旧的记录', () async {
       // 插入 3 条记录，时间递增
-      await service.insertScanHistory(HistoryItem(
-        id: 0,
-        type: QRType.text,
-        content: 'Oldest',
-        scanTime: DateTime(2026, 1, 30, 10, 0),
-      ));
-      await service.insertScanHistory(HistoryItem(
-        id: 0,
-        type: QRType.text,
-        content: 'Middle',
-        scanTime: DateTime(2026, 1, 30, 11, 0),
-      ));
-      await service.insertScanHistory(HistoryItem(
-        id: 0,
-        type: QRType.text,
-        content: 'Newest',
-        scanTime: DateTime(2026, 1, 30, 12, 0),
-      ));
+      await service.insertScanHistory(
+        HistoryItem(
+          id: 0,
+          type: QRType.text,
+          content: 'Oldest',
+          scanTime: DateTime(2026, 1, 30, 10, 0),
+        ),
+      );
+      await service.insertScanHistory(
+        HistoryItem(
+          id: 0,
+          type: QRType.text,
+          content: 'Middle',
+          scanTime: DateTime(2026, 1, 30, 11, 0),
+        ),
+      );
+      await service.insertScanHistory(
+        HistoryItem(
+          id: 0,
+          type: QRType.text,
+          content: 'Newest',
+          scanTime: DateTime(2026, 1, 30, 12, 0),
+        ),
+      );
 
       final count1 = await service.getHistoryCount();
       expect(count1, 3);
@@ -473,15 +517,17 @@ void main() {
 
   group('DatabaseService - 边界情况', () {
     test('插入空内容', () async {
-      final id = await service.insertScanHistory(HistoryItem(
-        id: 0,
-        type: QRType.text,
-        content: '',
-        scanTime: DateTime(2026, 1, 30),
-      ));
+      final id = await service.insertScanHistory(
+        HistoryItem(
+          id: 0,
+          type: QRType.text,
+          content: '',
+          scanTime: DateTime(2026, 1, 30),
+        ),
+      );
 
       expect(id, greaterThan(0));
-      
+
       final item = await service.getHistoryById(id);
       expect(item, isNotNull);
       expect(item!.content, '');
@@ -489,15 +535,17 @@ void main() {
 
     test('插入非常长的内容', () async {
       final longContent = 'a' * 10000;
-      final id = await service.insertScanHistory(HistoryItem(
-        id: 0,
-        type: QRType.text,
-        content: longContent,
-        scanTime: DateTime(2026, 1, 30),
-      ));
+      final id = await service.insertScanHistory(
+        HistoryItem(
+          id: 0,
+          type: QRType.text,
+          content: longContent,
+          scanTime: DateTime(2026, 1, 30),
+        ),
+      );
 
       expect(id, greaterThan(0));
-      
+
       final item = await service.getHistoryById(id);
       expect(item, isNotNull);
       expect(item!.content, longContent);
@@ -505,15 +553,17 @@ void main() {
 
     test('插入特殊字符', () async {
       final specialContent = '特殊字符: \n\t\r"\'\$';
-      final id = await service.insertScanHistory(HistoryItem(
-        id: 0,
-        type: QRType.text,
-        content: specialContent,
-        scanTime: DateTime(2026, 1, 30),
-      ));
+      final id = await service.insertScanHistory(
+        HistoryItem(
+          id: 0,
+          type: QRType.text,
+          content: specialContent,
+          scanTime: DateTime(2026, 1, 30),
+        ),
+      );
 
       expect(id, greaterThan(0));
-      
+
       final item = await service.getHistoryById(id);
       expect(item, isNotNull);
       expect(item!.content, specialContent);
@@ -521,15 +571,17 @@ void main() {
 
     test('插入 SQL 注入攻击字符', () async {
       final sqlInjection = "'; DROP TABLE history; --";
-      final id = await service.insertScanHistory(HistoryItem(
-        id: 0,
-        type: QRType.text,
-        content: sqlInjection,
-        scanTime: DateTime(2026, 1, 30),
-      ));
+      final id = await service.insertScanHistory(
+        HistoryItem(
+          id: 0,
+          type: QRType.text,
+          content: sqlInjection,
+          scanTime: DateTime(2026, 1, 30),
+        ),
+      );
 
       expect(id, greaterThan(0));
-      
+
       // 确保表还存在
       final count = await service.getHistoryCount();
       expect(count, 1);
@@ -543,19 +595,23 @@ void main() {
       final pastTime = DateTime(1970, 1, 1);
       final futureTime = DateTime(2099, 12, 31);
 
-      final id1 = await service.insertScanHistory(HistoryItem(
-        id: 0,
-        type: QRType.text,
-        content: 'past',
-        scanTime: pastTime,
-      ));
+      final id1 = await service.insertScanHistory(
+        HistoryItem(
+          id: 0,
+          type: QRType.text,
+          content: 'past',
+          scanTime: pastTime,
+        ),
+      );
 
-      final id2 = await service.insertScanHistory(HistoryItem(
-        id: 0,
-        type: QRType.text,
-        content: 'future',
-        scanTime: futureTime,
-      ));
+      final id2 = await service.insertScanHistory(
+        HistoryItem(
+          id: 0,
+          type: QRType.text,
+          content: 'future',
+          scanTime: futureTime,
+        ),
+      );
 
       final item1 = await service.getHistoryById(id1);
       final item2 = await service.getHistoryById(id2);
@@ -570,12 +626,14 @@ void main() {
       final stopwatch = Stopwatch()..start();
 
       for (int i = 0; i < 100; i++) {
-        await service.insertScanHistory(HistoryItem(
-          id: 0,
-          type: QRType.text,
-          content: 'Text $i',
-          scanTime: DateTime(2026, 1, 30, 10, i % 60),
-        ));
+        await service.insertScanHistory(
+          HistoryItem(
+            id: 0,
+            type: QRType.text,
+            content: 'Text $i',
+            scanTime: DateTime(2026, 1, 30, 10, i % 60),
+          ),
+        );
       }
 
       stopwatch.stop();
@@ -590,12 +648,14 @@ void main() {
     test('查询大量记录性能', () async {
       // 先插入 500 条记录
       for (int i = 0; i < 500; i++) {
-        await service.insertScanHistory(HistoryItem(
-          id: 0,
-          type: QRType.text,
-          content: 'Text $i',
-          scanTime: DateTime(2026, 1, 30, 10, i % 60),
-        ));
+        await service.insertScanHistory(
+          HistoryItem(
+            id: 0,
+            type: QRType.text,
+            content: 'Text $i',
+            scanTime: DateTime(2026, 1, 30, 10, i % 60),
+          ),
+        );
       }
 
       final stopwatch = Stopwatch()..start();
@@ -603,7 +663,7 @@ void main() {
       stopwatch.stop();
 
       expect(history.length, 500);
-      
+
       // 查询 500 条应该在 1 秒内完成
       expect(stopwatch.elapsedMilliseconds, lessThan(1000));
     });
@@ -611,12 +671,14 @@ void main() {
     test('搜索大量记录性能', () async {
       // 插入 200 条记录
       for (int i = 0; i < 200; i++) {
-        await service.insertScanHistory(HistoryItem(
-          id: 0,
-          type: QRType.text,
-          content: 'Test item number $i',
-          scanTime: DateTime(2026, 1, 30),
-        ));
+        await service.insertScanHistory(
+          HistoryItem(
+            id: 0,
+            type: QRType.text,
+            content: 'Test item number $i',
+            scanTime: DateTime(2026, 1, 30),
+          ),
+        );
       }
 
       final stopwatch = Stopwatch()..start();
@@ -624,7 +686,7 @@ void main() {
       stopwatch.stop();
 
       expect(results.length, 200);
-      
+
       // 搜索应该在 500ms 内完成
       expect(stopwatch.elapsedMilliseconds, lessThan(500));
     });

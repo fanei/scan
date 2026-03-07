@@ -6,11 +6,11 @@ import '../models/batch_scan_session.dart';
 import '../models/scan_result.dart';
 
 /// 批量扫描服务
-/// 
+///
 /// 提供批量扫描的核心功能
 class BatchScannerService {
   /// 导出为 CSV
-  /// 
+  ///
   /// 返回文件路径
   Future<String> exportToCSV(
     List<ScanResult> results, {
@@ -50,7 +50,7 @@ class BatchScannerService {
   }
 
   /// 导出为 TXT
-  /// 
+  ///
   /// 返回文件路径
   Future<String> exportToTXT(
     List<ScanResult> results, {
@@ -68,7 +68,9 @@ class BatchScannerService {
 
     // 添加统计信息
     if (includeStatistics) {
-      buffer.writeln('扫描时间：${DateFormat('yyyy-MM-dd HH:mm:ss').format(DateTime.now())}');
+      buffer.writeln(
+        '扫描时间：${DateFormat('yyyy-MM-dd HH:mm:ss').format(DateTime.now())}',
+      );
       buffer.writeln('总计：${results.length} 条');
       buffer.writeln('-' * 40);
       buffer.writeln();
@@ -79,7 +81,9 @@ class BatchScannerService {
       final result = results[i];
       buffer.writeln('${i + 1}. ${result.rawValue}');
       buffer.writeln('   类型: ${result.type.displayName}');
-      buffer.writeln('   时间: ${DateFormat('yyyy-MM-dd HH:mm:ss').format(result.timestamp)}');
+      buffer.writeln(
+        '   时间: ${DateFormat('yyyy-MM-dd HH:mm:ss').format(result.timestamp)}',
+      );
       buffer.writeln();
     }
 
@@ -153,7 +157,7 @@ class BatchScannerService {
     if (session.durationInSeconds == null || session.durationInSeconds == 0) {
       return 0;
     }
-    
+
     final minutes = session.durationInSeconds! / 60.0;
     return session.totalScans / minutes;
   }
@@ -161,15 +165,17 @@ class BatchScannerService {
   /// 获取扫描摘要
   String getSummary(BatchScanSession session) {
     final buffer = StringBuffer();
-    
+
     buffer.writeln('扫描总数: ${session.totalScans}');
     buffer.writeln('去重后: ${session.uniqueScans}');
-    
+
     if (session.durationInSeconds != null) {
       buffer.writeln('用时: ${session.durationInSeconds}秒');
-      buffer.writeln('速度: ${calculateScanSpeed(session).toStringAsFixed(1)}个/分钟');
+      buffer.writeln(
+        '速度: ${calculateScanSpeed(session).toStringAsFixed(1)}个/分钟',
+      );
     }
-    
+
     return buffer.toString();
   }
 }

@@ -139,5 +139,17 @@
   "developedBy": "开发者",
   "contactEmail": "联系邮箱",
   "openSource": "开源",
-  "licenses": "开源许可"
+  "licenses": "开源许可",
+
+  "rateDialogTitle": "喜欢 SmartScan 吗？",
+  "rateDialogMessage": "如果您喜欢使用 SmartScan，请花点时间为我们评分。您的反馈能帮助我们改进应用！",
+  "rateDialogNow": "立即评分",
+  "rateDialogLater": "稍后提醒",
+  "rateDialogNever": "不再询问",
+  "rateDialogOpenFailed": "无法打开应用商店",
+  "rateDialogStar1": "我们会努力的！",
+  "rateDialogStar2": "我们会做得更好",
+  "rateDialogStar3": "感谢您的反馈",
+  "rateDialogStar4": "很高兴您喜欢！",
+  "rateDialogStar5": "太感谢了！❤️"
 }

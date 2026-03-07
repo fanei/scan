@@ -2,7 +2,7 @@ import 'package:uuid/uuid.dart';
 import 'scan_result.dart';
 
 /// 批量扫描会话
-/// 
+///
 /// 记录一次批量扫描的所有信息
 class BatchScanSession {
   /// 会话 ID
@@ -27,9 +27,9 @@ class BatchScanSession {
     this.endTime,
     List<ScanResult>? results,
     this.enableDeduplicate = true,
-  })  : id = id ?? const Uuid().v4(),
-        startTime = startTime ?? DateTime.now(),
-        results = results ?? [];
+  }) : id = id ?? const Uuid().v4(),
+       startTime = startTime ?? DateTime.now(),
+       results = results ?? [];
 
   /// 总扫描次数
   int get totalScans => results.length;
@@ -37,7 +37,7 @@ class BatchScanSession {
   /// 去重后数量
   int get uniqueScans {
     if (!enableDeduplicate) return totalScans;
-    
+
     final uniqueValues = <String>{};
     for (final result in results) {
       uniqueValues.add(result.rawValue);
@@ -48,16 +48,16 @@ class BatchScanSession {
   /// 获取去重后的结果
   List<ScanResult> get deduplicatedResults {
     if (!enableDeduplicate) return results;
-    
+
     final seen = <String>{};
     final unique = <ScanResult>[];
-    
+
     for (final result in results) {
       if (seen.add(result.rawValue)) {
         unique.add(result);
       }
     }
-    
+
     return unique;
   }
 
@@ -120,8 +120,8 @@ class BatchScanSession {
     return BatchScanSession(
       id: map['id'] as String,
       startTime: DateTime.parse(map['startTime'] as String),
-      endTime: map['endTime'] != null 
-          ? DateTime.parse(map['endTime'] as String) 
+      endTime: map['endTime'] != null
+          ? DateTime.parse(map['endTime'] as String)
           : null,
       results: (map['results'] as List?)
           ?.map((r) => ScanResult.fromMap(r as Map<String, dynamic>))

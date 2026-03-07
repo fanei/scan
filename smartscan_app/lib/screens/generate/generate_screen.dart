@@ -33,25 +33,17 @@ class _GenerateScreenState extends State<GenerateScreen> {
 
       switch (type) {
         case QRType.url:
-          _validationError = Validators.isValidUrl(value) 
-              ? null 
-              : '无效的 URL';
+          _validationError = Validators.isValidUrl(value) ? null : '无效的 URL';
           break;
         case QRType.phone:
           final phone = value.startsWith('tel:') ? value.substring(4) : value;
-          _validationError = Validators.isValidPhone(phone)
-              ? null
-              : '无效的电话号码';
+          _validationError = Validators.isValidPhone(phone) ? null : '无效的电话号码';
           break;
         case QRType.wifi:
-          _validationError = value.startsWith('WIFI:')
-              ? null
-              : '无效的 WiFi 格式';
+          _validationError = value.startsWith('WIFI:') ? null : '无效的 WiFi 格式';
           break;
         case QRType.contact:
-          _validationError = Validators.isValidVCard(value)
-              ? null
-              : '无效的联系人格式';
+          _validationError = Validators.isValidVCard(value) ? null : '无效的联系人格式';
           break;
         default:
           _validationError = Validators.isNotEmpty(value) ? null : '内容不能为空';
@@ -62,12 +54,9 @@ class _GenerateScreenState extends State<GenerateScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    
+
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.generateScreen),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: Text(l10n.generateScreen), centerTitle: true),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -92,7 +81,7 @@ class _GenerateScreenState extends State<GenerateScreen> {
     return Consumer<GenerateProvider>(
       builder: (context, provider, _) {
         final l10n = AppLocalizations.of(context)!;
-        
+
         return Card(
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -106,21 +95,22 @@ class _GenerateScreenState extends State<GenerateScreen> {
                 const SizedBox(height: 12),
                 Wrap(
                   spacing: 8,
-                  children: [
-                    QRType.url,
-                    QRType.text,
-                    QRType.wifi,
-                    QRType.phone,
-                    QRType.sms,
-                    QRType.contact,
-                  ].map((type) {
-                    final isSelected = provider.selectedType == type;
-                    return ChoiceChip(
-                      label: Text(_getTypeDisplayName(context, type)),
-                      selected: isSelected,
-                      onSelected: (_) => provider.setSelectedType(type),
-                    );
-                  }).toList(),
+                  children:
+                      [
+                        QRType.url,
+                        QRType.text,
+                        QRType.wifi,
+                        QRType.phone,
+                        QRType.sms,
+                        QRType.contact,
+                      ].map((type) {
+                        final isSelected = provider.selectedType == type;
+                        return ChoiceChip(
+                          label: Text(_getTypeDisplayName(context, type)),
+                          selected: isSelected,
+                          onSelected: (_) => provider.setSelectedType(type),
+                        );
+                      }).toList(),
                 ),
               ],
             ),
@@ -134,7 +124,7 @@ class _GenerateScreenState extends State<GenerateScreen> {
     return Consumer<GenerateProvider>(
       builder: (context, provider, _) {
         final l10n = AppLocalizations.of(context)!;
-        
+
         return Card(
           elevation: AppTheme.elevationSmall,
           child: Padding(
@@ -158,8 +148,8 @@ class _GenerateScreenState extends State<GenerateScreen> {
                     errorText: _validationError,
                     prefixIcon: Icon(
                       _getIconForType(provider.selectedType),
-                      color: _validationError != null 
-                          ? AppTheme.errorColor 
+                      color: _validationError != null
+                          ? AppTheme.errorColor
                           : AppTheme.primaryColor,
                     ),
                     suffixIcon: _controller.text.isNotEmpty
@@ -214,11 +204,12 @@ class _GenerateScreenState extends State<GenerateScreen> {
     return Consumer<GenerateProvider>(
       builder: (context, provider, _) {
         final l10n = AppLocalizations.of(context)!;
-        final isDisabled = provider.inputData.isEmpty || _validationError != null;
-        
+        final isDisabled =
+            provider.inputData.isEmpty || _validationError != null;
+
         return ElevatedButton.icon(
-          onPressed: (provider.isGenerating || isDisabled) 
-              ? null 
+          onPressed: (provider.isGenerating || isDisabled)
+              ? null
               : provider.generateQRCode,
           icon: provider.isGenerating
               ? const SizedBox(
@@ -230,9 +221,7 @@ class _GenerateScreenState extends State<GenerateScreen> {
                   ),
                 )
               : const Icon(Icons.qr_code_2),
-          label: Text(
-            provider.isGenerating ? '生成中...' : l10n.generateQRCode,
-          ),
+          label: Text(provider.isGenerating ? '生成中...' : l10n.generateQRCode),
         );
       },
     );
@@ -261,7 +250,9 @@ class _GenerateScreenState extends State<GenerateScreen> {
                       padding: const EdgeInsets.all(AppTheme.spacingMedium),
                       decoration: BoxDecoration(
                         color: Colors.white,
-                        borderRadius: BorderRadius.circular(AppTheme.borderRadiusMedium),
+                        borderRadius: BorderRadius.circular(
+                          AppTheme.borderRadiusMedium,
+                        ),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withOpacity(0.1),
@@ -287,7 +278,9 @@ class _GenerateScreenState extends State<GenerateScreen> {
                     ),
                     decoration: BoxDecoration(
                       color: AppTheme.grey100,
-                      borderRadius: BorderRadius.circular(AppTheme.borderRadiusSmall),
+                      borderRadius: BorderRadius.circular(
+                        AppTheme.borderRadiusSmall,
+                      ),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -328,7 +321,7 @@ class _GenerateScreenState extends State<GenerateScreen> {
     return Consumer<GenerateProvider>(
       builder: (context, provider, _) {
         final l10n = AppLocalizations.of(context)!;
-        
+
         if (provider.qrImageData == null) {
           return const SizedBox.shrink();
         }
@@ -342,7 +335,11 @@ class _GenerateScreenState extends State<GenerateScreen> {
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text(success ? l10n.savedToGallery : l10n.saveToGalleryFailed),
+                        content: Text(
+                          success
+                              ? l10n.savedToGallery
+                              : l10n.saveToGalleryFailed,
+                        ),
                       ),
                     );
                   }
@@ -404,7 +401,7 @@ class _GenerateScreenState extends State<GenerateScreen> {
         return l10n.hintText;
     }
   }
-  
+
   IconData _getIconForType(QRType type) {
     switch (type) {
       case QRType.url:

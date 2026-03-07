@@ -16,7 +16,7 @@ class HistoryScreen extends StatefulWidget {
 
 class _HistoryScreenState extends State<HistoryScreen> {
   QRType? _selectedType; // 筛选的类型
-  
+
   @override
   void initState() {
     super.initState();
@@ -29,7 +29,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    
+
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.historyScreen),
@@ -42,10 +42,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
           ),
           PopupMenuButton(
             itemBuilder: (context) => [
-              PopupMenuItem(
-                value: 'clear',
-                child: Text(l10n.clearAll),
-              ),
+              PopupMenuItem(value: 'clear', child: Text(l10n.clearAll)),
             ],
             onSelected: (value) {
               if (value == 'clear') {
@@ -58,9 +55,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
       body: Consumer<HistoryProvider>(
         builder: (context, provider, _) {
           if (provider.isLoading) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+            return const Center(child: CircularProgressIndicator());
           }
 
           if (provider.error != null) {
@@ -68,11 +63,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(
-                    Icons.error_outline,
-                    size: 64,
-                    color: Colors.red,
-                  ),
+                  const Icon(Icons.error_outline, size: 64, color: Colors.red),
                   const SizedBox(height: 16),
                   Text(provider.error!),
                   const SizedBox(height: 16),
@@ -88,25 +79,20 @@ class _HistoryScreenState extends State<HistoryScreen> {
           // 筛选历史记录
           final filteredHistory = _selectedType == null
               ? provider.history
-              : provider.history.where((item) => item.type == _selectedType).toList();
-          
+              : provider.history
+                    .where((item) => item.type == _selectedType)
+                    .toList();
+
           if (provider.history.isEmpty) {
             return Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
-                    Icons.history,
-                    size: 64,
-                    color: Colors.grey[400],
-                  ),
+                  Icon(Icons.history, size: 64, color: Colors.grey[400]),
                   const SizedBox(height: 16),
                   Text(
                     l10n.noHistory,
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.grey[600],
-                    ),
+                    style: TextStyle(fontSize: 16, color: Colors.grey[600]),
                   ),
                 ],
               ),
@@ -117,7 +103,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
             children: [
               // 类型筛选标签
               _buildTypeFilter(provider.history),
-              
+
               // 历史记录列表
               Expanded(
                 child: filteredHistory.isEmpty
@@ -157,7 +143,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                 ),
                                 decoration: BoxDecoration(
                                   color: AppTheme.errorColor,
-                                  borderRadius: BorderRadius.circular(AppTheme.borderRadiusMedium),
+                                  borderRadius: BorderRadius.circular(
+                                    AppTheme.borderRadiusMedium,
+                                  ),
                                 ),
                                 alignment: Alignment.centerRight,
                                 padding: const EdgeInsets.only(right: 20),
@@ -168,7 +156,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                 ),
                               ),
                               direction: DismissDirection.endToStart,
-                              confirmDismiss: (direction) => _confirmDelete(context),
+                              confirmDismiss: (direction) =>
+                                  _confirmDelete(context),
                               onDismissed: (_) {
                                 provider.deleteHistory(item.id);
                                 ScaffoldMessenger.of(context).showSnackBar(
@@ -182,9 +171,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                 ),
                                 child: InkWell(
                                   onTap: () => _showHistoryDetail(item),
-                                  borderRadius: BorderRadius.circular(AppTheme.borderRadiusMedium),
+                                  borderRadius: BorderRadius.circular(
+                                    AppTheme.borderRadiusMedium,
+                                  ),
                                   child: Padding(
-                                    padding: const EdgeInsets.all(AppTheme.spacingMedium),
+                                    padding: const EdgeInsets.all(
+                                      AppTheme.spacingMedium,
+                                    ),
                                     child: Row(
                                       children: [
                                         // 图标
@@ -192,8 +185,12 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                           width: 48,
                                           height: 48,
                                           decoration: BoxDecoration(
-                                            color: _getColorForType(item.type).withOpacity(0.1),
-                                            borderRadius: BorderRadius.circular(AppTheme.borderRadiusSmall),
+                                            color: _getColorForType(
+                                              item.type,
+                                            ).withOpacity(0.1),
+                                            borderRadius: BorderRadius.circular(
+                                              AppTheme.borderRadiusSmall,
+                                            ),
                                           ),
                                           child: Icon(
                                             _getIconForType(item.type),
@@ -201,11 +198,14 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                             size: 24,
                                           ),
                                         ),
-                                        const SizedBox(width: AppTheme.spacingMedium),
+                                        const SizedBox(
+                                          width: AppTheme.spacingMedium,
+                                        ),
                                         // 内容
                                         Expanded(
                                           child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
                                             children: [
                                               Text(
                                                 item.displaySummary,
@@ -226,7 +226,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                                   ),
                                                   const SizedBox(width: 4),
                                                   Text(
-                                                    Formatters.formatDateTime(item.scanTime),
+                                                    Formatters.formatDateTime(
+                                                      item.scanTime,
+                                                    ),
                                                     style: TextStyle(
                                                       fontSize: 12,
                                                       color: Colors.grey[600],
@@ -244,15 +246,24 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                             vertical: 4,
                                           ),
                                           decoration: BoxDecoration(
-                                            color: _getColorForType(item.type).withOpacity(0.1),
-                                            borderRadius: BorderRadius.circular(AppTheme.borderRadiusSmall),
+                                            color: _getColorForType(
+                                              item.type,
+                                            ).withOpacity(0.1),
+                                            borderRadius: BorderRadius.circular(
+                                              AppTheme.borderRadiusSmall,
+                                            ),
                                           ),
                                           child: Text(
-                                            _getTypeDisplayName(context, item.type),
+                                            _getTypeDisplayName(
+                                              context,
+                                              item.type,
+                                            ),
                                             style: TextStyle(
                                               fontSize: 11,
                                               fontWeight: FontWeight.w600,
-                                              color: _getColorForType(item.type),
+                                              color: _getColorForType(
+                                                item.type,
+                                              ),
                                             ),
                                           ),
                                         ),
@@ -276,11 +287,11 @@ class _HistoryScreenState extends State<HistoryScreen> {
   /// 构建类型筛选器
   Widget _buildTypeFilter(List<dynamic> history) {
     if (history.isEmpty) return const SizedBox.shrink();
-    
+
     // 获取所有存在的类型
     final existingTypes = history.map((item) => item.type).toSet().toList();
     existingTypes.sort((a, b) => a.toString().compareTo(b.toString()));
-    
+
     return Container(
       height: 50,
       padding: const EdgeInsets.symmetric(vertical: 8),
@@ -300,25 +311,27 @@ class _HistoryScreenState extends State<HistoryScreen> {
           ),
           const SizedBox(width: 8),
           // 各类型筛选器
-          ...existingTypes.map((type) => Padding(
-                padding: const EdgeInsets.only(right: 8),
-                child: _buildFilterChip(
-                  label: _getTypeDisplayName(context, type),
-                  icon: _getIconForType(type),
-                  color: _getColorForType(type),
-                  isSelected: _selectedType == type,
-                  onTap: () {
-                    setState(() {
-                      _selectedType = type;
-                    });
-                  },
-                ),
-              )),
+          ...existingTypes.map(
+            (type) => Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: _buildFilterChip(
+                label: _getTypeDisplayName(context, type),
+                icon: _getIconForType(type),
+                color: _getColorForType(type),
+                isSelected: _selectedType == type,
+                onTap: () {
+                  setState(() {
+                    _selectedType = type;
+                  });
+                },
+              ),
+            ),
+          ),
         ],
       ),
     );
   }
-  
+
   /// 构建筛选芯片
   Widget _buildFilterChip({
     required String label,
@@ -328,7 +341,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
     required VoidCallback onTap,
   }) {
     final chipColor = color ?? AppTheme.primaryColor;
-    
+
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(AppTheme.borderRadiusLarge),
@@ -366,11 +379,11 @@ class _HistoryScreenState extends State<HistoryScreen> {
       ),
     );
   }
-  
+
   /// 确认删除对话框
   Future<bool?> _confirmDelete(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    
+
     return showDialog<bool>(
       context: context,
       builder: (context) {
@@ -384,9 +397,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
             ),
             TextButton(
               onPressed: () => Navigator.of(context).pop(true),
-              style: TextButton.styleFrom(
-                foregroundColor: AppTheme.errorColor,
-              ),
+              style: TextButton.styleFrom(foregroundColor: AppTheme.errorColor),
               child: Text(l10n.delete),
             ),
           ],
@@ -413,7 +424,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
         return Icons.qr_code;
     }
   }
-  
+
   Color _getColorForType(dynamic type) {
     switch (type) {
       case QRType.url:
@@ -455,16 +466,14 @@ class _HistoryScreenState extends State<HistoryScreen> {
 
   void _showSearchDialog() {
     final l10n = AppLocalizations.of(context)!;
-    
+
     showDialog(
       context: context,
       builder: (context) {
         return AlertDialog(
           title: Text(l10n.search),
           content: TextField(
-            decoration: InputDecoration(
-              hintText: l10n.inputContent,
-            ),
+            decoration: InputDecoration(hintText: l10n.inputContent),
             onSubmitted: (query) {
               context.read<HistoryProvider>().search(query);
               Navigator.pop(context);
@@ -483,7 +492,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
 
   void _showClearConfirmDialog() {
     final l10n = AppLocalizations.of(context)!;
-    
+
     showDialog(
       context: context,
       builder: (context) {
@@ -500,9 +509,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                 await context.read<HistoryProvider>().clearAll();
                 if (context.mounted) {
                   Navigator.pop(context);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(l10n.cleared)),
-                  );
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(SnackBar(content: Text(l10n.cleared)));
                 }
               },
               child: Text(l10n.confirm),
@@ -515,15 +524,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
 
   void _showHistoryDetail(dynamic item) {
     final l10n = AppLocalizations.of(context)!;
-    
+
     showDialog(
       context: context,
       builder: (context) {
         return AlertDialog(
           title: Text(_getTypeDisplayName(context, item.type)),
-          content: SingleChildScrollView(
-            child: SelectableText(item.content),
-          ),
+          content: SingleChildScrollView(child: SelectableText(item.content)),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),

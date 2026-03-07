@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 
 /// 应用主题配置
 class AppTheme {
-  // 品牌色
-  static const Color primaryColor = Color(0xFF2196F3); // 蓝色
-  static const Color secondaryColor = Color(0xFF4CAF50); // 绿色
+  // 品牌色 - 青蓝清新配色方案
+  static const Color primaryColor = Color(0xFF00BCD4); // 青色 (主色)
+  static const Color primaryLight = Color(0xFF26C6DA); // 天青色 (浅色)
+  static const Color primaryDark = Color(0xFF0277BD); // 深蓝色 (强调色)
+  static const Color secondaryColor = Color(0xFF26C6DA); // 天青色 (辅助色)
   static const Color errorColor = Color(0xFFFF5252); // 红色
   static const Color warningColor = Color(0xFFFFC107); // 黄色
-  
+
   // 灰度色
   static const Color grey50 = Color(0xFFFAFAFA);
   static const Color grey100 = Color(0xFFF5F5F5);
@@ -18,30 +20,30 @@ class AppTheme {
   static const Color grey700 = Color(0xFF616161);
   static const Color grey800 = Color(0xFF424242);
   static const Color grey900 = Color(0xFF212121);
-  
+
   // 圆角大小
   static const double borderRadiusSmall = 8.0;
   static const double borderRadiusMedium = 12.0;
   static const double borderRadiusLarge = 16.0;
   static const double borderRadiusXLarge = 24.0;
-  
+
   // 阴影
   static const double elevationSmall = 2.0;
   static const double elevationMedium = 4.0;
   static const double elevationLarge = 8.0;
-  
+
   // 间距
   static const double spacingXSmall = 4.0;
   static const double spacingSmall = 8.0;
   static const double spacingMedium = 16.0;
   static const double spacingLarge = 24.0;
   static const double spacingXLarge = 32.0;
-  
+
   // 亮色主题
   static ThemeData lightTheme = ThemeData(
     useMaterial3: true,
     brightness: Brightness.light,
-    
+
     // 配色方案
     colorScheme: const ColorScheme.light(
       primary: primaryColor,
@@ -53,7 +55,7 @@ class AppTheme {
       onSurface: grey900,
       onError: Colors.white,
     ),
-    
+
     // AppBar 主题
     appBarTheme: const AppBarTheme(
       elevation: 0,
@@ -67,7 +69,7 @@ class AppTheme {
         fontWeight: FontWeight.w600,
       ),
     ),
-    
+
     // 卡片主题
     cardTheme: CardThemeData(
       elevation: elevationSmall,
@@ -79,7 +81,7 @@ class AppTheme {
         vertical: spacingSmall,
       ),
     ),
-    
+
     // 按钮主题
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
@@ -90,13 +92,10 @@ class AppTheme {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(borderRadiusMedium),
         ),
-        textStyle: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-        ),
+        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
       ),
     ),
-    
+
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         foregroundColor: primaryColor,
@@ -105,13 +104,10 @@ class AppTheme {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(borderRadiusMedium),
         ),
-        textStyle: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-        ),
+        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
       ),
     ),
-    
+
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         foregroundColor: primaryColor,
@@ -119,13 +115,10 @@ class AppTheme {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(borderRadiusSmall),
         ),
-        textStyle: const TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-        ),
+        textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
       ),
     ),
-    
+
     // 输入框主题
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
@@ -154,20 +147,11 @@ class AppTheme {
         borderRadius: BorderRadius.circular(borderRadiusMedium),
         borderSide: const BorderSide(color: errorColor, width: 2),
       ),
-      labelStyle: const TextStyle(
-        fontSize: 14,
-        color: grey600,
-      ),
-      hintStyle: const TextStyle(
-        fontSize: 14,
-        color: grey400,
-      ),
-      errorStyle: const TextStyle(
-        fontSize: 12,
-        color: errorColor,
-      ),
+      labelStyle: const TextStyle(fontSize: 14, color: grey600),
+      hintStyle: const TextStyle(fontSize: 14, color: grey400),
+      errorStyle: const TextStyle(fontSize: 12, color: errorColor),
     ),
-    
+
     // 对话框主题
     dialogTheme: DialogThemeData(
       elevation: elevationLarge,
@@ -179,40 +163,31 @@ class AppTheme {
         fontWeight: FontWeight.w600,
         color: grey900,
       ),
-      contentTextStyle: const TextStyle(
-        fontSize: 16,
-        color: grey700,
-      ),
+      contentTextStyle: const TextStyle(fontSize: 16, color: grey700),
     ),
-    
+
     // SnackBar 主题
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(borderRadiusSmall),
       ),
-      contentTextStyle: const TextStyle(
-        fontSize: 14,
-        color: Colors.white,
-      ),
+      contentTextStyle: const TextStyle(fontSize: 14, color: Colors.white),
     ),
-    
+
     // 底部导航栏主题
     bottomNavigationBarTheme: const BottomNavigationBarThemeData(
       type: BottomNavigationBarType.fixed,
       selectedItemColor: primaryColor,
       unselectedItemColor: grey400,
-      selectedLabelStyle: TextStyle(
-        fontSize: 12,
-        fontWeight: FontWeight.w600,
-      ),
+      selectedLabelStyle: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
       unselectedLabelStyle: TextStyle(
         fontSize: 12,
         fontWeight: FontWeight.w400,
       ),
       elevation: elevationMedium,
     ),
-    
+
     // 列表磁贴主题
     listTileTheme: ListTileThemeData(
       contentPadding: const EdgeInsets.symmetric(
@@ -223,45 +198,39 @@ class AppTheme {
         borderRadius: BorderRadius.circular(borderRadiusSmall),
       ),
     ),
-    
+
     // Divider 主题
     dividerTheme: const DividerThemeData(
       color: grey200,
       thickness: 1,
       space: 1,
     ),
-    
+
     // Chip 主题
     chipTheme: ChipThemeData(
       backgroundColor: grey100,
       selectedColor: primaryColor.withOpacity(0.2),
-      labelStyle: const TextStyle(
-        fontSize: 14,
-        color: grey900,
-      ),
-      secondaryLabelStyle: const TextStyle(
-        fontSize: 14,
-        color: primaryColor,
-      ),
+      labelStyle: const TextStyle(fontSize: 14, color: grey900),
+      secondaryLabelStyle: const TextStyle(fontSize: 14, color: primaryColor),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(borderRadiusSmall),
       ),
       elevation: 0,
       pressElevation: elevationSmall,
     ),
-    
+
     // 进度条主题
     progressIndicatorTheme: const ProgressIndicatorThemeData(
       color: primaryColor,
       linearTrackColor: grey200,
     ),
   );
-  
+
   // 暗色主题
   static ThemeData darkTheme = ThemeData(
     useMaterial3: true,
     brightness: Brightness.dark,
-    
+
     // 配色方案
     colorScheme: const ColorScheme.dark(
       primary: primaryColor,
@@ -273,7 +242,7 @@ class AppTheme {
       onSurface: Colors.white,
       onError: Colors.white,
     ),
-    
+
     // AppBar 主题
     appBarTheme: const AppBarTheme(
       elevation: 0,
@@ -287,7 +256,7 @@ class AppTheme {
         fontWeight: FontWeight.w600,
       ),
     ),
-    
+
     // 卡片主题
     cardTheme: CardThemeData(
       elevation: elevationSmall,
@@ -300,7 +269,7 @@ class AppTheme {
         vertical: spacingSmall,
       ),
     ),
-    
+
     // 按钮主题
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
@@ -311,13 +280,10 @@ class AppTheme {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(borderRadiusMedium),
         ),
-        textStyle: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-        ),
+        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
       ),
     ),
-    
+
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         foregroundColor: primaryColor,
@@ -326,13 +292,10 @@ class AppTheme {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(borderRadiusMedium),
         ),
-        textStyle: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-        ),
+        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
       ),
     ),
-    
+
     // 输入框主题
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
@@ -362,7 +325,7 @@ class AppTheme {
         borderSide: const BorderSide(color: errorColor, width: 2),
       ),
     ),
-    
+
     // 对话框主题
     dialogTheme: DialogThemeData(
       elevation: elevationLarge,
@@ -375,12 +338,9 @@ class AppTheme {
         fontWeight: FontWeight.w600,
         color: Colors.white,
       ),
-      contentTextStyle: const TextStyle(
-        fontSize: 16,
-        color: Colors.white70,
-      ),
+      contentTextStyle: const TextStyle(fontSize: 16, color: Colors.white70),
     ),
-    
+
     // SnackBar 主题
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
@@ -388,22 +348,16 @@ class AppTheme {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(borderRadiusSmall),
       ),
-      contentTextStyle: const TextStyle(
-        fontSize: 14,
-        color: Colors.white,
-      ),
+      contentTextStyle: const TextStyle(fontSize: 14, color: Colors.white),
     ),
-    
+
     // 底部导航栏主题
     bottomNavigationBarTheme: const BottomNavigationBarThemeData(
       type: BottomNavigationBarType.fixed,
       backgroundColor: Color(0xFF1E1E1E),
       selectedItemColor: primaryColor,
       unselectedItemColor: grey600,
-      selectedLabelStyle: TextStyle(
-        fontSize: 12,
-        fontWeight: FontWeight.w600,
-      ),
+      selectedLabelStyle: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
       unselectedLabelStyle: TextStyle(
         fontSize: 12,
         fontWeight: FontWeight.w400,
@@ -411,56 +365,56 @@ class AppTheme {
       elevation: elevationMedium,
     ),
   );
-  
+
   // 文本样式
   static const TextStyle headlineLarge = TextStyle(
     fontSize: 32,
     fontWeight: FontWeight.w700,
     color: grey900,
   );
-  
+
   static const TextStyle headlineMedium = TextStyle(
     fontSize: 24,
     fontWeight: FontWeight.w600,
     color: grey900,
   );
-  
+
   static const TextStyle headlineSmall = TextStyle(
     fontSize: 20,
     fontWeight: FontWeight.w600,
     color: grey900,
   );
-  
+
   static const TextStyle bodyLarge = TextStyle(
     fontSize: 16,
     fontWeight: FontWeight.w400,
     color: grey800,
   );
-  
+
   static const TextStyle bodyMedium = TextStyle(
     fontSize: 14,
     fontWeight: FontWeight.w400,
     color: grey700,
   );
-  
+
   static const TextStyle bodySmall = TextStyle(
     fontSize: 12,
     fontWeight: FontWeight.w400,
     color: grey600,
   );
-  
+
   static const TextStyle labelLarge = TextStyle(
     fontSize: 14,
     fontWeight: FontWeight.w600,
     color: grey900,
   );
-  
+
   static const TextStyle labelMedium = TextStyle(
     fontSize: 12,
     fontWeight: FontWeight.w600,
     color: grey800,
   );
-  
+
   static const TextStyle labelSmall = TextStyle(
     fontSize: 10,
     fontWeight: FontWeight.w600,

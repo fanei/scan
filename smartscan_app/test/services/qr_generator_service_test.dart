@@ -13,7 +13,10 @@ void main() {
     group('URL 验证', () {
       test('验证完整的 HTTP(S) URL', () {
         expect(service.validateData('http://example.com', QRType.url), true);
-        expect(service.validateData('https://www.google.com', QRType.url), true);
+        expect(
+          service.validateData('https://www.google.com', QRType.url),
+          true,
+        );
       });
 
       test('验证无协议的域名', () {
@@ -50,7 +53,10 @@ void main() {
 
     group('短信验证', () {
       test('验证标准短信格式', () {
-        expect(service.validateData('smsto:13800138000:Hello', QRType.sms), true);
+        expect(
+          service.validateData('smsto:13800138000:Hello', QRType.sms),
+          true,
+        );
         expect(service.validateData('sms:13800138000', QRType.sms), true);
       });
 
@@ -62,7 +68,10 @@ void main() {
 
     group('WiFi 验证', () {
       test('验证标准 WiFi 格式', () {
-        expect(service.validateData('WIFI:T:WPA;S:MyWiFi;P:password;;', QRType.wifi), true);
+        expect(
+          service.validateData('WIFI:T:WPA;S:MyWiFi;P:password;;', QRType.wifi),
+          true,
+        );
         expect(service.validateData('S:Network;P:12345678', QRType.wifi), true);
       });
 
@@ -103,36 +112,69 @@ END:VCARD''';
   group('QRGeneratorService - formatData', () {
     group('URL 格式化', () {
       test('为无协议 URL 添加 https://', () {
-        expect(service.formatData('example.com', QRType.url), 'https://example.com');
-        expect(service.formatData('www.google.com', QRType.url), 'https://www.google.com');
+        expect(
+          service.formatData('example.com', QRType.url),
+          'https://example.com',
+        );
+        expect(
+          service.formatData('www.google.com', QRType.url),
+          'https://www.google.com',
+        );
       });
 
       test('保留已有协议的 URL', () {
-        expect(service.formatData('http://example.com', QRType.url), 'http://example.com');
-        expect(service.formatData('https://example.com', QRType.url), 'https://example.com');
+        expect(
+          service.formatData('http://example.com', QRType.url),
+          'http://example.com',
+        );
+        expect(
+          service.formatData('https://example.com', QRType.url),
+          'https://example.com',
+        );
       });
     });
 
     group('电话号码格式化', () {
       test('为电话号码添加 tel: 前缀', () {
-        expect(service.formatData('13800138000', QRType.phone), 'tel:13800138000');
-        expect(service.formatData('+8613800138000', QRType.phone), 'tel:+8613800138000');
+        expect(
+          service.formatData('13800138000', QRType.phone),
+          'tel:13800138000',
+        );
+        expect(
+          service.formatData('+8613800138000', QRType.phone),
+          'tel:+8613800138000',
+        );
       });
 
       test('保留已有 tel: 前缀', () {
-        expect(service.formatData('tel:13800138000', QRType.phone), 'tel:13800138000');
+        expect(
+          service.formatData('tel:13800138000', QRType.phone),
+          'tel:13800138000',
+        );
       });
     });
 
     group('短信格式化', () {
       test('为短信添加 smsto: 前缀', () {
-        expect(service.formatData('13800138000', QRType.sms), 'smsto:13800138000');
-        expect(service.formatData('13800138000:Hello', QRType.sms), 'smsto:13800138000:Hello');
+        expect(
+          service.formatData('13800138000', QRType.sms),
+          'smsto:13800138000',
+        );
+        expect(
+          service.formatData('13800138000:Hello', QRType.sms),
+          'smsto:13800138000:Hello',
+        );
       });
 
       test('保留已有 sms/smsto 前缀', () {
-        expect(service.formatData('sms:13800138000', QRType.sms), 'sms:13800138000');
-        expect(service.formatData('smsto:13800138000:Hi', QRType.sms), 'smsto:13800138000:Hi');
+        expect(
+          service.formatData('sms:13800138000', QRType.sms),
+          'sms:13800138000',
+        );
+        expect(
+          service.formatData('smsto:13800138000:Hi', QRType.sms),
+          'smsto:13800138000:Hi',
+        );
       });
     });
 
@@ -140,14 +182,14 @@ END:VCARD''';
       test('为 WiFi 数据添加 WIFI: 前缀和结尾', () {
         expect(
           service.formatData('T:WPA;S:MyWiFi;P:password', QRType.wifi),
-          'WIFI:T:WPA;S:MyWiFi;P:password;;'
+          'WIFI:T:WPA;S:MyWiFi;P:password;;',
         );
       });
 
       test('保留已有 WIFI: 前缀', () {
         expect(
           service.formatData('WIFI:T:WPA;S:MyWiFi;P:password;;', QRType.wifi),
-          'WIFI:T:WPA;S:MyWiFi;P:password;;'
+          'WIFI:T:WPA;S:MyWiFi;P:password;;',
         );
       });
     });
@@ -224,7 +266,7 @@ END:VCARD''';
         organization: 'Acme Inc',
         url: 'https://example.com',
       );
-      
+
       expect(result, contains('FN:John Doe'));
       expect(result, contains('TEL:+1234567890'));
       expect(result, contains('EMAIL:john@example.com'));
@@ -237,7 +279,7 @@ END:VCARD''';
         name: 'Jane Smith',
         phone: '13800138000',
       );
-      
+
       expect(result, contains('FN:Jane Smith'));
       expect(result, contains('TEL:13800138000'));
       expect(result, isNot(contains('EMAIL:')));
@@ -255,15 +297,23 @@ END:VCARD''';
     });
 
     test('处理特殊字符', () {
-      expect(service.validateData('https://example.com?param=value&test=1', QRType.url), true);
-      expect(service.formatData('https://example.com?param=value', QRType.url), 
-             'https://example.com?param=value');
+      expect(
+        service.validateData(
+          'https://example.com?param=value&test=1',
+          QRType.url,
+        ),
+        true,
+      );
+      expect(
+        service.formatData('https://example.com?param=value', QRType.url),
+        'https://example.com?param=value',
+      );
     });
 
     test('处理中文字符', () {
       expect(service.validateData('你好世界', QRType.text), true);
       expect(service.formatData('你好世界', QRType.text), '你好世界');
-      
+
       final wifiData = service.createWifiData(
         ssid: '我的WiFi',
         password: '密码123',

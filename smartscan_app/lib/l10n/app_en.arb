@@ -163,5 +163,17 @@
   "developedBy": "Developed by",
   "contactEmail": "Contact Email",
   "openSource": "Open Source",
-  "licenses": "Licenses"
+  "licenses": "Licenses",
+
+  "rateDialogTitle": "Enjoying SmartScan?",
+  "rateDialogMessage": "If you enjoy using SmartScan, please take a moment to rate us. Your feedback helps us improve the app!",
+  "rateDialogNow": "Rate Now",
+  "rateDialogLater": "Later",
+  "rateDialogNever": "Never",
+  "rateDialogOpenFailed": "Unable to open app store",
+  "rateDialogStar1": "Oh no!",
+  "rateDialogStar2": "We'll do better",
+  "rateDialogStar3": "Thanks for the feedback",
+  "rateDialogStar4": "Glad you like it!",
+  "rateDialogStar5": "We love you too! ❤️"
 }

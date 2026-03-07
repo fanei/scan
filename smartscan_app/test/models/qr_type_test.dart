@@ -47,22 +47,37 @@ void main() {
       test('HTTP URL', () {
         expect(QRType.detectFromContent('http://example.com'), QRType.url);
         expect(QRType.detectFromContent('http://www.google.com'), QRType.url);
-        expect(QRType.detectFromContent('http://github.com/user/repo'), QRType.url);
+        expect(
+          QRType.detectFromContent('http://github.com/user/repo'),
+          QRType.url,
+        );
       });
 
       test('HTTPS URL', () {
         expect(QRType.detectFromContent('https://example.com'), QRType.url);
         expect(QRType.detectFromContent('https://www.google.com'), QRType.url);
-        expect(QRType.detectFromContent('https://github.com/fanei/scan'), QRType.url);
+        expect(
+          QRType.detectFromContent('https://github.com/fanei/scan'),
+          QRType.url,
+        );
       });
 
       test('带参数的 URL', () {
-        expect(QRType.detectFromContent('https://example.com?param=value'), QRType.url);
-        expect(QRType.detectFromContent('https://example.com/path?a=1&b=2'), QRType.url);
+        expect(
+          QRType.detectFromContent('https://example.com?param=value'),
+          QRType.url,
+        );
+        expect(
+          QRType.detectFromContent('https://example.com/path?a=1&b=2'),
+          QRType.url,
+        );
       });
 
       test('URL 片段', () {
-        expect(QRType.detectFromContent('https://example.com#section'), QRType.url);
+        expect(
+          QRType.detectFromContent('https://example.com#section'),
+          QRType.url,
+        );
       });
     });
 
@@ -91,14 +106,23 @@ void main() {
       });
 
       test('带消息内容', () {
-        expect(QRType.detectFromContent('smsto:13800138000:Hello World'), QRType.sms);
+        expect(
+          QRType.detectFromContent('smsto:13800138000:Hello World'),
+          QRType.sms,
+        );
       });
     });
 
     group('检测 WiFi', () {
       test('标准 WIFI: 格式', () {
-        expect(QRType.detectFromContent('WIFI:T:WPA;S:MyWiFi;P:password;;'), QRType.wifi);
-        expect(QRType.detectFromContent('WIFI:T:WPA2;S:Network;P:pass123;;'), QRType.wifi);
+        expect(
+          QRType.detectFromContent('WIFI:T:WPA;S:MyWiFi;P:password;;'),
+          QRType.wifi,
+        );
+        expect(
+          QRType.detectFromContent('WIFI:T:WPA2;S:Network;P:pass123;;'),
+          QRType.wifi,
+        );
       });
 
       test('简化 WIFI: 格式', () {
@@ -106,7 +130,10 @@ void main() {
       });
 
       test('开放网络', () {
-        expect(QRType.detectFromContent('WIFI:T:nopass;S:OpenWiFi;;'), QRType.wifi);
+        expect(
+          QRType.detectFromContent('WIFI:T:nopass;S:OpenWiFi;;'),
+          QRType.wifi,
+        );
       });
     });
 
@@ -164,16 +191,25 @@ END:VCARD''';
 
     group('边界情况', () {
       test('协议在中间的内容', () {
-        expect(QRType.detectFromContent('This is http://example.com'), QRType.text);
+        expect(
+          QRType.detectFromContent('This is http://example.com'),
+          QRType.text,
+        );
         expect(QRType.detectFromContent('Call tel:123456789'), QRType.text);
       });
 
       test('包含多个协议', () {
-        expect(QRType.detectFromContent('http://example.com and tel:123'), QRType.url);
+        expect(
+          QRType.detectFromContent('http://example.com and tel:123'),
+          QRType.url,
+        );
       });
 
       test('大小写敏感', () {
-        expect(QRType.detectFromContent('HTTP://example.com'), QRType.text); // 区分大小写
+        expect(
+          QRType.detectFromContent('HTTP://example.com'),
+          QRType.text,
+        ); // 区分大小写
         expect(QRType.detectFromContent('http://example.com'), QRType.url);
       });
 
@@ -281,10 +317,7 @@ END:VCARD''';
     });
 
     test('短信邀请', () {
-      expect(
-        QRType.detectFromContent('smsto:13800138000:您好，我是张三'),
-        QRType.sms,
-      );
+      expect(QRType.detectFromContent('smsto:13800138000:您好，我是张三'), QRType.sms);
     });
 
     test('产品序列号', () {
@@ -300,10 +333,10 @@ END:VCARD''';
     test('所有类型都能正确往返', () {
       for (var type in QRType.values) {
         if (type == QRType.unknown) continue;
-        
+
         final typeString = type.toString().split('.').last;
         final parsedType = QRType.fromString(typeString);
-        
+
         expect(parsedType, type);
       }
     });
@@ -312,16 +345,16 @@ END:VCARD''';
   group('QRType - 性能测试', () {
     test('detectFromContent 快速检测', () {
       final stopwatch = Stopwatch()..start();
-      
+
       for (int i = 0; i < 1000; i++) {
         QRType.detectFromContent('https://example.com');
         QRType.detectFromContent('tel:13800138000');
         QRType.detectFromContent('WIFI:T:WPA;S:Test;P:pass;;');
         QRType.detectFromContent('Just text');
       }
-      
+
       stopwatch.stop();
-      
+
       // 4000 次检测应该在 100ms 内完成
       expect(stopwatch.elapsedMilliseconds, lessThan(100));
     });

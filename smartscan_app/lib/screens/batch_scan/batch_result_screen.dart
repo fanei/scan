@@ -35,9 +35,7 @@ class BatchResultScreen extends StatelessWidget {
             children: [
               _buildSummaryCard(context, provider),
               _buildFilterBar(context, provider),
-              Expanded(
-                child: _buildResultsList(context, provider, results),
-              ),
+              Expanded(child: _buildResultsList(context, provider, results)),
               _buildActionBar(context, provider),
             ],
           );
@@ -101,15 +99,12 @@ class BatchResultScreen extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              label,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
+            Text(label, style: Theme.of(context).textTheme.bodySmall),
             Text(
               value,
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
             ),
           ],
         ),
@@ -154,9 +149,7 @@ class BatchResultScreen extends StatelessWidget {
         return Card(
           margin: const EdgeInsets.only(bottom: 8),
           child: ListTile(
-            leading: CircleAvatar(
-              child: Text('${index + 1}'),
-            ),
+            leading: CircleAvatar(child: Text('${index + 1}')),
             title: Text(
               result.rawValue,
               maxLines: 2,
@@ -236,18 +229,11 @@ class BatchResultScreen extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            Icons.qr_code_2,
-            size: 64,
-            color: Colors.grey[400],
-          ),
+          Icon(Icons.qr_code_2, size: 64, color: Colors.grey[400]),
           const SizedBox(height: 16),
           Text(
             l10n.noScanResults,
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.grey[600],
-            ),
+            style: TextStyle(fontSize: 16, color: Colors.grey[600]),
           ),
         ],
       ),
@@ -270,9 +256,7 @@ class BatchResultScreen extends StatelessWidget {
       context: context,
       builder: (context) => AlertDialog(
         title: Text(result.type.displayName),
-        content: SingleChildScrollView(
-          child: SelectableText(result.rawValue),
-        ),
+        content: SingleChildScrollView(child: SelectableText(result.rawValue)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
@@ -323,9 +307,9 @@ class BatchResultScreen extends StatelessWidget {
       }
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${l10n.exportFailed}: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('${l10n.exportFailed}: $e')));
       }
     }
   }
@@ -363,9 +347,9 @@ class BatchResultScreen extends StatelessWidget {
       }
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${l10n.exportFailed}: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('${l10n.exportFailed}: $e')));
       }
     }
   }
@@ -381,9 +365,9 @@ class BatchResultScreen extends StatelessWidget {
       await provider.shareResults();
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${l10n.shareFailed}: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('${l10n.shareFailed}: $e')));
       }
     }
   }
@@ -394,7 +378,7 @@ class BatchResultScreen extends StatelessWidget {
       context: context,
       builder: (context) {
         final l10n = AppLocalizations.of(context)!;
-        
+
         return AlertDialog(
           title: Text(l10n.exitBatchScan),
           content: Text(l10n.exitBatchScanConfirm),

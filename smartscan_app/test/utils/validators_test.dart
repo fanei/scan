@@ -299,11 +299,11 @@ END:VCARD''';
       // trim() 会移除首尾的换行符，所以这些应该返回 true
       expect(Validators.isValidUrl('http://example.com\n'), true);
       expect(Validators.isValidUrl('\nhttp://example.com'), true);
-      
+
       // Uri.parse() 会将换行符编码，所以这也会返回 true（但 host 包含 %0A）
       // 这是 Dart Uri 的行为，我们接受它
       expect(Validators.isValidUrl('http://exa\nmple.com'), true);
-      
+
       // 电话号码移除了所有空白字符，所以会通过验证
       expect(Validators.isValidPhone('1380013\n8000'), true);
       expect(Validators.isValidPhone('138 0013 8000'), true);

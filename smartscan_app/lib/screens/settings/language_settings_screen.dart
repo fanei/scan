@@ -12,16 +12,13 @@ class LanguageSettingsScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.languageSettings),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: Text(l10n.languageSettings), centerTitle: true),
       body: Consumer<LocaleProvider>(
         builder: (context, provider, _) {
           return ListView(
             children: [
               const SizedBox(height: 8),
-              
+
               // 跟随系统
               RadioListTile<Locale?>(
                 title: Text(l10n.followSystem),
@@ -30,9 +27,9 @@ class LanguageSettingsScreen extends StatelessWidget {
                 groupValue: provider.locale,
                 onChanged: (_) => provider.clearLocale(),
               ),
-              
+
               const Divider(),
-              
+
               // 简体中文
               RadioListTile<Locale?>(
                 title: Text(l10n.chinese),
@@ -44,7 +41,7 @@ class LanguageSettingsScreen extends StatelessWidget {
                   }
                 },
               ),
-              
+
               // English
               RadioListTile<Locale?>(
                 title: Text(l10n.english),
@@ -56,9 +53,9 @@ class LanguageSettingsScreen extends StatelessWidget {
                   }
                 },
               ),
-              
+
               const SizedBox(height: 16),
-              
+
               // 提示信息
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),

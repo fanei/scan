@@ -21,10 +21,7 @@ class SettingsScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.settings),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: Text(l10n.settings), centerTitle: true),
       body: ListView(
         children: [
           // 通用设置
@@ -42,7 +39,7 @@ class SettingsScreen extends StatelessWidget {
                   } else {
                     currentLanguage = l10n.english;
                   }
-                  
+
                   return _buildTile(
                     context,
                     icon: Icons.language,
@@ -52,16 +49,18 @@ class SettingsScreen extends StatelessWidget {
                       children: [
                         Text(
                           currentLanguage,
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: Colors.grey,
-                          ),
+                          style: Theme.of(
+                            context,
+                          ).textTheme.bodyMedium?.copyWith(color: Colors.grey),
                         ),
                         const SizedBox(width: 4),
                         const Icon(Icons.chevron_right),
                       ],
                     ),
                     onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const LanguageSettingsScreen()),
+                      MaterialPageRoute(
+                        builder: (_) => const LanguageSettingsScreen(),
+                      ),
                     ),
                   );
                 },
@@ -78,9 +77,9 @@ class SettingsScreen extends StatelessWidget {
                 context,
                 icon: Icons.info_outline,
                 title: l10n.aboutApp,
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const AboutScreen()),
-                ),
+                onTap: () => Navigator.of(
+                  context,
+                ).push(MaterialPageRoute(builder: (_) => const AboutScreen())),
               ),
             ],
           ),
@@ -95,7 +94,9 @@ class SettingsScreen extends StatelessWidget {
                 icon: Icons.privacy_tip_outlined,
                 title: l10n.privacyPolicy,
                 onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const PrivacyPolicyScreen()),
+                  MaterialPageRoute(
+                    builder: (_) => const PrivacyPolicyScreen(),
+                  ),
                 ),
               ),
               _buildTile(
@@ -159,9 +160,9 @@ class SettingsScreen extends StatelessWidget {
                     title: l10n.version,
                     trailing: Text(
                       'v$version',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: Colors.grey,
-                      ),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodyMedium?.copyWith(color: Colors.grey),
                     ),
                   );
                 },
@@ -237,15 +238,17 @@ class SettingsScreen extends StatelessWidget {
           TextButton(
             onPressed: () async {
               Navigator.pop(context);
-              
+
               // 清空历史记录
               final historyProvider = context.read<HistoryProvider>();
               final success = await historyProvider.clearAll();
-              
+
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(success ? l10n.historyCleared : l10n.errorShareFailed),
+                    content: Text(
+                      success ? l10n.historyCleared : l10n.errorShareFailed,
+                    ),
                     duration: const Duration(seconds: 2),
                   ),
                 );
@@ -261,25 +264,23 @@ class SettingsScreen extends StatelessWidget {
   /// 报告问题
   Future<void> _reportIssue(BuildContext context) async {
     final l10n = AppLocalizations.of(context)!;
-    
+
     try {
       final packageInfo = await PackageInfo.fromPlatform();
-      
+
       final Uri emailUri = Uri(
         scheme: 'mailto',
         path: AppConfig.contactEmail,
         queryParameters: {
           'subject': '${l10n.reportIssue} - SmartScan v${packageInfo.version}',
-          'body': '\n\n\n---\nApp Version: ${packageInfo.version} (${packageInfo.buildNumber})',
+          'body':
+              '\n\n\n---\nApp Version: ${packageInfo.version} (${packageInfo.buildNumber})',
         },
       );
 
       final canLaunch = await canLaunchUrl(emailUri);
       if (canLaunch) {
-        await launchUrl(
-          emailUri,
-          mode: LaunchMode.externalApplication,
-        );
+        await launchUrl(emailUri, mode: LaunchMode.externalApplication);
       } else {
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -327,7 +328,7 @@ class SettingsScreen extends StatelessWidget {
   /// 分享应用
   Future<void> _shareApp(BuildContext context) async {
     final l10n = AppLocalizations.of(context)!;
-    
+
     try {
       await Share.share(
         '${l10n.shareAppMessage}\n\nAndroid: ${AppConfig.playStoreUrl}\niOS: ${AppConfig.appStoreUrl}',
@@ -335,9 +336,9 @@ class SettingsScreen extends StatelessWidget {
       );
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.shareFailed)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.shareFailed)));
       }
     }
   }
@@ -345,16 +346,13 @@ class SettingsScreen extends StatelessWidget {
   /// 打开在线隐私政策
   Future<void> _openPrivacyPolicyOnline(BuildContext context) async {
     final l10n = AppLocalizations.of(context)!;
-    
+
     try {
       final Uri uri = Uri.parse(AppConfig.privacyPolicyUrl);
       final canLaunch = await canLaunchUrl(uri);
-      
+
       if (canLaunch) {
-        await launchUrl(
-          uri,
-          mode: LaunchMode.externalApplication,
-        );
+        await launchUrl(uri, mode: LaunchMode.externalApplication);
       } else {
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(

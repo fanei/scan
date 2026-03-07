@@ -57,11 +57,15 @@ void main() {
       final item = HistoryItem(
         id: 1,
         type: QRType.text,
-        content: 'This is a very long text that exceeds fifty characters in length',
+        content:
+            'This is a very long text that exceeds fifty characters in length',
         scanTime: DateTime.now(),
       );
 
-      expect(item.displaySummary, 'This is a very long text that exceeds fifty charac...');
+      expect(
+        item.displaySummary,
+        'This is a very long text that exceeds fifty charac...',
+      );
       expect(item.displaySummary.length, 53); // 50 + '...'
     });
 
@@ -73,7 +77,10 @@ void main() {
         scanTime: DateTime.now(),
       );
 
-      expect(item.displaySummary, '12345678901234567890123456789012345678901234567890');
+      expect(
+        item.displaySummary,
+        '12345678901234567890123456789012345678901234567890',
+      );
       expect(item.displaySummary.length, 50);
     });
   });
@@ -103,10 +110,7 @@ void main() {
         id: 2,
         type: QRType.contact,
         content: 'BEGIN:VCARD\nFN:John Doe\nEND:VCARD',
-        formattedContent: {
-          'name': 'John Doe',
-          'phone': '+1234567890',
-        },
+        formattedContent: {'name': 'John Doe', 'phone': '+1234567890'},
         scanTime: DateTime(2026, 1, 30, 15, 30),
         previewImagePath: '/path/to/image.png',
       );
@@ -308,7 +312,7 @@ void main() {
       );
 
       expect(item.displaySummary, '');
-      
+
       final map = item.toMap();
       final restored = HistoryItem.fromMap(map);
       expect(restored.content, '');
@@ -324,7 +328,7 @@ void main() {
       );
 
       expect(item.displaySummary.length, 53); // 50 + '...'
-      
+
       final map = item.toMap();
       final restored = HistoryItem.fromMap(map);
       expect(restored.content, longContent);
@@ -352,10 +356,7 @@ void main() {
           'name': 'John Doe',
           'phones': ['+1234567890', '+0987654321'],
           'emails': ['john@example.com', 'doe@example.com'],
-          'nested': {
-            'key1': 'value1',
-            'key2': 'value2',
-          },
+          'nested': {'key1': 'value1', 'key2': 'value2'},
         },
         scanTime: DateTime.now(),
       );

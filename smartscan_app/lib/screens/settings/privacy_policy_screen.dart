@@ -11,10 +11,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
     final isZh = Localizations.localeOf(context).languageCode == 'zh';
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.privacyPolicy),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: Text(l10n.privacyPolicy), centerTitle: true),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(

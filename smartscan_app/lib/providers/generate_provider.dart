@@ -127,13 +127,13 @@ class GenerateProvider with ChangeNotifier {
       final timestamp = DateTime.now().millisecondsSinceEpoch;
       final file = File('${tempDir.path}/smartscan_qr_$timestamp.png');
       await file.writeAsBytes(_qrImageData!);
-      
+
       // 保存到相册
       await Gal.putImage(file.path, album: 'SmartScan');
-      
+
       // 删除临时文件
       await file.delete();
-      
+
       return true;
     } catch (e) {
       _error = '保存失败: $e';
@@ -153,14 +153,13 @@ class GenerateProvider with ChangeNotifier {
     try {
       // 保存到临时目录
       final tempDir = await getTemporaryDirectory();
-      final file = File('${tempDir.path}/qr_code_${DateTime.now().millisecondsSinceEpoch}.png');
+      final file = File(
+        '${tempDir.path}/qr_code_${DateTime.now().millisecondsSinceEpoch}.png',
+      );
       await file.writeAsBytes(_qrImageData!);
 
       // 分享文件
-      await Share.shareXFiles(
-        [XFile(file.path)],
-        text: _inputData,
-      );
+      await Share.shareXFiles([XFile(file.path)], text: _inputData);
     } catch (e) {
       _error = '分享失败: $e';
       notifyListeners();

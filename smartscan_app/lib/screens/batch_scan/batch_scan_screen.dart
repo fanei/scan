@@ -37,8 +37,8 @@ class _BatchScanScreenState extends State<BatchScanScreen> {
             builder: (context, provider, _) {
               return IconButton(
                 icon: Icon(
-                  provider.enableDeduplicate 
-                      ? Icons.filter_alt 
+                  provider.enableDeduplicate
+                      ? Icons.filter_alt
                       : Icons.filter_alt_off,
                 ),
                 onPressed: provider.toggleDeduplicate,
@@ -62,9 +62,7 @@ class _BatchScanScreenState extends State<BatchScanScreen> {
           return Column(
             children: [
               _buildStatisticsBar(context, provider),
-              Expanded(
-                child: _buildCameraView(context, provider),
-              ),
+              Expanded(child: _buildCameraView(context, provider)),
               _buildResultsList(context, provider),
               _buildBottomBar(context, provider),
             ],
@@ -91,17 +89,18 @@ class _BatchScanScreenState extends State<BatchScanScreen> {
           const SizedBox(width: 8),
           Text(
             '${l10n.scanned}: ${provider.totalScans}',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
-          if (provider.enableDeduplicate && provider.totalScans != provider.uniqueScans) ...[
+          if (provider.enableDeduplicate &&
+              provider.totalScans != provider.uniqueScans) ...[
             const SizedBox(width: 16),
             Text(
               '${l10n.unique}: ${provider.uniqueScans}',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.secondary,
-                  ),
+                color: Theme.of(context).colorScheme.secondary,
+              ),
             ),
           ],
         ],
@@ -112,13 +111,11 @@ class _BatchScanScreenState extends State<BatchScanScreen> {
   /// 相机预览
   Widget _buildCameraView(BuildContext context, BatchScanProvider provider) {
     final controller = provider.scannerService.controller;
-    
+
     if (controller == null) {
-      return const Center(
-        child: CircularProgressIndicator(),
-      );
+      return const Center(child: CircularProgressIndicator());
     }
-    
+
     return Stack(
       children: [
         MobileScanner(
@@ -158,7 +155,7 @@ class _BatchScanScreenState extends State<BatchScanScreen> {
       if (added) {
         // 成功添加，震动反馈
         HapticFeedback.mediumImpact();
-        
+
         // 显示提示
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -170,7 +167,7 @@ class _BatchScanScreenState extends State<BatchScanScreen> {
       } else {
         // 重复，轻微震动
         HapticFeedback.lightImpact();
-        
+
         // 显示重复提示
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -214,9 +211,9 @@ class _BatchScanScreenState extends State<BatchScanScreen> {
             padding: const EdgeInsets.all(12),
             child: Text(
               AppLocalizations.of(context)!.recentScans,
-              style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
           Expanded(
@@ -226,13 +223,10 @@ class _BatchScanScreenState extends State<BatchScanScreen> {
               itemBuilder: (context, index) {
                 final result = recentResults[index];
                 final number = provider.totalScans - index;
-                
+
                 return ListTile(
                   dense: true,
-                  leading: CircleAvatar(
-                    radius: 16,
-                    child: Text('$number'),
-                  ),
+                  leading: CircleAvatar(radius: 16, child: Text('$number')),
                   title: Text(
                     Formatters.truncateText(result.rawValue, 40),
                     style: const TextStyle(fontSize: 14),
@@ -321,12 +315,10 @@ class _BatchScanScreenState extends State<BatchScanScreen> {
   /// 完成批量扫描
   void _finishBatchScan(BuildContext context) {
     final provider = context.read<BatchScanProvider>();
-    
+
     if (provider.results.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context)!.noScanResults),
-        ),
+        SnackBar(content: Text(AppLocalizations.of(context)!.noScanResults)),
       );
       return;
     }
@@ -334,9 +326,7 @@ class _BatchScanScreenState extends State<BatchScanScreen> {
     provider.stopBatchScan();
 
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute(
-        builder: (_) => const BatchResultScreen(),
-      ),
+      MaterialPageRoute(builder: (_) => const BatchResultScreen()),
     );
   }
 

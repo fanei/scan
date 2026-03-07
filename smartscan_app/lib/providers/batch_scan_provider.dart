@@ -30,7 +30,7 @@ class BatchScanProvider extends ChangeNotifier {
   List<ScanResult> get results => _currentSession?.results ?? [];
 
   /// 去重后的结果
-  List<ScanResult> get deduplicatedResults => 
+  List<ScanResult> get deduplicatedResults =>
       _currentSession?.deduplicatedResults ?? [];
 
   /// 总扫描数
@@ -43,14 +43,14 @@ class BatchScanProvider extends ChangeNotifier {
   Future<void> startBatchScan() async {
     try {
       _errorMessage = null;
-      
+
       // 创建新会话
       _currentSession = BatchScanSession();
       _isScanning = true;
-      
+
       // 初始化扫描器
       await _scannerService.initialize();
-      
+
       // 确保 controller 已初始化
       if (_scannerService.controller == null) {
         throw Exception('扫描器初始化失败');
@@ -159,10 +159,7 @@ class BatchScanProvider extends ChangeNotifier {
       final text = _batchService.exportToPlainText(
         enableDeduplicate ? deduplicatedResults : results,
       );
-      await Share.share(
-        text,
-        subject: 'SmartScan 批量扫描结果',
-      );
+      await Share.share(text, subject: 'SmartScan 批量扫描结果');
     } catch (e) {
       _errorMessage = '分享失败: $e';
       notifyListeners();

@@ -104,7 +104,12 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                 child: MobileScanner(
                   controller: scanProvider.controller!,
                   onDetect: (capture) => _isBatchMode
-                      ? _handleBatchScan(capture, scanProvider, batchProvider, l10n)
+                      ? _handleBatchScan(
+                          capture,
+                          scanProvider,
+                          batchProvider,
+                          l10n,
+                        )
                       : _handleNormalScan(capture, scanProvider),
                 ),
               ),
@@ -148,19 +153,16 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
   }
 
   /// 批量模式覆盖层
-  Widget _buildBatchModeOverlay(BatchScanProvider batchProvider, AppLocalizations l10n) {
+  Widget _buildBatchModeOverlay(
+    BatchScanProvider batchProvider,
+    AppLocalizations l10n,
+  ) {
     return Column(
       children: [
         // 统计栏
         _buildBatchStatsBar(batchProvider, l10n),
         // 扫描框
-        Expanded(
-          child: Stack(
-            children: [
-              _buildScanOverlay(),
-            ],
-          ),
-        ),
+        Expanded(child: Stack(children: [_buildScanOverlay()])),
         // 结果列表
         if (batchProvider.results.isNotEmpty)
           _buildBatchResultsList(batchProvider, l10n),
@@ -176,38 +178,48 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       if (provider.lastResult != null && mounted) {
         // 暂停扫描
         provider.stopScan();
-        
-        Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (_) => ScanResultScreen(
-              result: provider.lastResult!,
-            ),
-          ),
-        ).then((_) {
-          // 返回时恢复扫描
-          provider.clearLastResult();
-          if (mounted) {
-            provider.startScan();
-          }
-        });
+
+        Navigator.of(context)
+            .push(
+              MaterialPageRoute(
+                builder: (_) => ScanResultScreen(result: provider.lastResult!),
+              ),
+            )
+            .then((_) {
+              // 返回时恢复扫描
+              provider.clearLastResult();
+              if (mounted) {
+                provider.startScan();
+              }
+            });
       }
     });
   }
 
   /// 统计信息栏
-  Widget _buildBatchStatsBar(BatchScanProvider provider, AppLocalizations l10n) {
+  Widget _buildBatchStatsBar(
+    BatchScanProvider provider,
+    AppLocalizations l10n,
+  ) {
     return Container(
       padding: const EdgeInsets.all(12),
       color: Theme.of(context).colorScheme.surfaceContainerHighest,
       child: Row(
         children: [
-          Icon(Icons.qr_code_scanner, size: 20, color: Theme.of(context).colorScheme.primary),
+          Icon(
+            Icons.qr_code_scanner,
+            size: 20,
+            color: Theme.of(context).colorScheme.primary,
+          ),
           const SizedBox(width: 8),
           Text(
             '${l10n.scanned}: ${provider.totalScans}',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
-          if (provider.enableDeduplicate && provider.totalScans != provider.uniqueScans) ...[
+          if (provider.enableDeduplicate &&
+              provider.totalScans != provider.uniqueScans) ...[
             const SizedBox(width: 16),
             Text(
               '${l10n.unique}: ${provider.uniqueScans}',
@@ -218,7 +230,12 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
           ],
           const Spacer(),
           IconButton(
-            icon: Icon(provider.enableDeduplicate ? Icons.filter_alt : Icons.filter_alt_off, size: 20),
+            icon: Icon(
+              provider.enableDeduplicate
+                  ? Icons.filter_alt
+                  : Icons.filter_alt_off,
+              size: 20,
+            ),
             onPressed: provider.toggleDeduplicate,
             tooltip: l10n.deduplicate,
           ),
@@ -228,7 +245,10 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
   }
 
   /// 结果列表
-  Widget _buildBatchResultsList(BatchScanProvider provider, AppLocalizations l10n) {
+  Widget _buildBatchResultsList(
+    BatchScanProvider provider,
+    AppLocalizations l10n,
+  ) {
     final recentResults = provider.results.reversed.take(5).toList();
     return Container(
       constraints: const BoxConstraints(maxHeight: 150),
@@ -249,7 +269,9 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
             padding: const EdgeInsets.all(12),
             child: Text(
               l10n.recentScans,
-              style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(
+                context,
+              ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
           Expanded(
@@ -266,7 +288,10 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                     Formatters.truncateText(result.rawValue, 40),
                     style: const TextStyle(fontSize: 14),
                   ),
-                  subtitle: Text(result.type.displayName, style: const TextStyle(fontSize: 12)),
+                  subtitle: Text(
+                    result.type.displayName,
+                    style: const TextStyle(fontSize: 12),
+                  ),
                 );
               },
             ),
@@ -294,7 +319,9 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
         children: [
           Expanded(
             child: OutlinedButton.icon(
-              onPressed: provider.results.isEmpty ? null : () => _showClearConfirmDialog(provider, l10n),
+              onPressed: provider.results.isEmpty
+                  ? null
+                  : () => _showClearConfirmDialog(provider, l10n),
               icon: const Icon(Icons.delete_outline),
               label: Text(l10n.clearList),
             ),
@@ -302,7 +329,9 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
           const SizedBox(width: 12),
           Expanded(
             child: ElevatedButton.icon(
-              onPressed: provider.results.isEmpty ? null : () => _finishBatchScan(provider),
+              onPressed: provider.results.isEmpty
+                  ? null
+                  : () => _finishBatchScan(provider),
               icon: const Icon(Icons.check),
               label: Text(l10n.finish),
             ),
@@ -324,14 +353,22 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
   }
 
   /// 错误视图
-  Widget _buildErrorView(String error, VoidCallback onRetry, AppLocalizations l10n) {
+  Widget _buildErrorView(
+    String error,
+    VoidCallback onRetry,
+    AppLocalizations l10n,
+  ) {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Icon(Icons.error_outline, size: 64, color: Colors.red),
           const SizedBox(height: 16),
-          Text(error, style: const TextStyle(color: Colors.red), textAlign: TextAlign.center),
+          Text(
+            error,
+            style: const TextStyle(color: Colors.red),
+            textAlign: TextAlign.center,
+          ),
           const SizedBox(height: 16),
           ElevatedButton(onPressed: onRetry, child: Text(l10n.retry)),
         ],
@@ -362,23 +399,29 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     }
 
     provider.stopBatchScan();
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const BatchResultScreen()),
-    ).then((_) {
-      setState(() => _isBatchMode = false);
-      provider.reset();
-    });
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const BatchResultScreen()))
+        .then((_) {
+          setState(() => _isBatchMode = false);
+          provider.reset();
+        });
   }
 
   /// 清空确认对话框
-  void _showClearConfirmDialog(BatchScanProvider provider, AppLocalizations l10n) {
+  void _showClearConfirmDialog(
+    BatchScanProvider provider,
+    AppLocalizations l10n,
+  ) {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l10n.clearList),
         content: Text(l10n.clearListConfirm),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.cancel)),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(l10n.cancel),
+          ),
           TextButton(
             onPressed: () {
               provider.clearResults();
@@ -402,7 +445,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     await scanProvider.handleScanResult(capture);
     final scanResult = scanProvider.lastResult;
     if (scanResult == null) return;
-    
+
     // 清除 lastResult，避免影响普通模式
     scanProvider.clearLastResult();
 
@@ -456,7 +499,8 @@ class ScanOverlayPainter extends CustomPainter {
     canvas.drawPath(path, Paint()..color = Colors.black.withValues(alpha: 0.6));
 
     final cornerPaint = Paint()
-      ..color = Colors.green
+      ..color =
+          const Color(0xFF00BCD4) // 青色 - 与主题统一
       ..strokeWidth = 4
       ..strokeCap = StrokeCap.round
       ..style = PaintingStyle.stroke;
@@ -464,20 +508,52 @@ class ScanOverlayPainter extends CustomPainter {
     const cornerLength = 32.0;
 
     // 左上角
-    canvas.drawLine(Offset(cutOutLeft, cutOutTop), Offset(cutOutLeft + cornerLength, cutOutTop), cornerPaint);
-    canvas.drawLine(Offset(cutOutLeft, cutOutTop), Offset(cutOutLeft, cutOutTop + cornerLength), cornerPaint);
+    canvas.drawLine(
+      Offset(cutOutLeft, cutOutTop),
+      Offset(cutOutLeft + cornerLength, cutOutTop),
+      cornerPaint,
+    );
+    canvas.drawLine(
+      Offset(cutOutLeft, cutOutTop),
+      Offset(cutOutLeft, cutOutTop + cornerLength),
+      cornerPaint,
+    );
 
     // 右上角
-    canvas.drawLine(Offset(cutOutLeft + cutOutSize, cutOutTop), Offset(cutOutLeft + cutOutSize - cornerLength, cutOutTop), cornerPaint);
-    canvas.drawLine(Offset(cutOutLeft + cutOutSize, cutOutTop), Offset(cutOutLeft + cutOutSize, cutOutTop + cornerLength), cornerPaint);
+    canvas.drawLine(
+      Offset(cutOutLeft + cutOutSize, cutOutTop),
+      Offset(cutOutLeft + cutOutSize - cornerLength, cutOutTop),
+      cornerPaint,
+    );
+    canvas.drawLine(
+      Offset(cutOutLeft + cutOutSize, cutOutTop),
+      Offset(cutOutLeft + cutOutSize, cutOutTop + cornerLength),
+      cornerPaint,
+    );
 
     // 左下角
-    canvas.drawLine(Offset(cutOutLeft, cutOutTop + cutOutSize), Offset(cutOutLeft + cornerLength, cutOutTop + cutOutSize), cornerPaint);
-    canvas.drawLine(Offset(cutOutLeft, cutOutTop + cutOutSize), Offset(cutOutLeft, cutOutTop + cutOutSize - cornerLength), cornerPaint);
+    canvas.drawLine(
+      Offset(cutOutLeft, cutOutTop + cutOutSize),
+      Offset(cutOutLeft + cornerLength, cutOutTop + cutOutSize),
+      cornerPaint,
+    );
+    canvas.drawLine(
+      Offset(cutOutLeft, cutOutTop + cutOutSize),
+      Offset(cutOutLeft, cutOutTop + cutOutSize - cornerLength),
+      cornerPaint,
+    );
 
     // 右下角
-    canvas.drawLine(Offset(cutOutLeft + cutOutSize, cutOutTop + cutOutSize), Offset(cutOutLeft + cutOutSize - cornerLength, cutOutTop + cutOutSize), cornerPaint);
-    canvas.drawLine(Offset(cutOutLeft + cutOutSize, cutOutTop + cutOutSize), Offset(cutOutLeft + cutOutSize, cutOutTop + cutOutSize - cornerLength), cornerPaint);
+    canvas.drawLine(
+      Offset(cutOutLeft + cutOutSize, cutOutTop + cutOutSize),
+      Offset(cutOutLeft + cutOutSize - cornerLength, cutOutTop + cutOutSize),
+      cornerPaint,
+    );
+    canvas.drawLine(
+      Offset(cutOutLeft + cutOutSize, cutOutTop + cutOutSize),
+      Offset(cutOutLeft + cutOutSize, cutOutTop + cutOutSize - cornerLength),
+      cornerPaint,
+    );
   }
 
   @override

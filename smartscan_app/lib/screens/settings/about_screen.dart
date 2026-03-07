@@ -13,14 +13,11 @@ class AboutScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.aboutApp),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: Text(l10n.aboutApp), centerTitle: true),
       body: ListView(
         children: [
           const SizedBox(height: 32),
-          
+
           // 应用图标
           Center(
             child: Container(
@@ -43,7 +40,11 @@ class AboutScreen extends StatelessWidget {
                   fit: BoxFit.cover,
                   errorBuilder: (_, __, ___) => Container(
                     color: Theme.of(context).colorScheme.primary,
-                    child: const Icon(Icons.qr_code_scanner, size: 50, color: Colors.white),
+                    child: const Icon(
+                      Icons.qr_code_scanner,
+                      size: 50,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
               ),
@@ -56,9 +57,9 @@ class AboutScreen extends StatelessWidget {
           Center(
             child: Text(
               'SmartScan',
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
 
@@ -73,9 +74,9 @@ class AboutScreen extends StatelessWidget {
               return Center(
                 child: Text(
                   'Version $version ($buildNumber)',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Colors.grey,
-                  ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(color: Colors.grey),
                 ),
               );
             },
@@ -90,9 +91,9 @@ class AboutScreen extends StatelessWidget {
               child: Text(
                 l10n.appDescription,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Colors.grey[600],
-                ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: Colors.grey[600]),
               ),
             ),
           ),
@@ -104,11 +105,23 @@ class AboutScreen extends StatelessWidget {
             context,
             title: l10n.features,
             children: [
-              _buildFeatureItem(context, Icons.qr_code_scanner, l10n.featureScan),
-              _buildFeatureItem(context, Icons.qr_code_2, l10n.featureBatchScan),
+              _buildFeatureItem(
+                context,
+                Icons.qr_code_scanner,
+                l10n.featureScan,
+              ),
+              _buildFeatureItem(
+                context,
+                Icons.qr_code_2,
+                l10n.featureBatchScan,
+              ),
               _buildFeatureItem(context, Icons.qr_code, l10n.featureGenerate),
               _buildFeatureItem(context, Icons.history, l10n.featureHistory),
-              _buildFeatureItem(context, Icons.language, l10n.featureMultiLanguage),
+              _buildFeatureItem(
+                context,
+                Icons.language,
+                l10n.featureMultiLanguage,
+              ),
             ],
           ),
 
@@ -147,7 +160,8 @@ class AboutScreen extends StatelessWidget {
                     'assets/icon/icon.png',
                     width: 48,
                     height: 48,
-                    errorBuilder: (_, __, ___) => const Icon(Icons.qr_code_scanner, size: 48),
+                    errorBuilder: (_, __, ___) =>
+                        const Icon(Icons.qr_code_scanner, size: 48),
                   ),
                 ),
               ),
@@ -160,9 +174,9 @@ class AboutScreen extends StatelessWidget {
           Center(
             child: Text(
               AppConfig.copyright,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: Colors.grey,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(color: Colors.grey),
             ),
           ),
 
@@ -203,7 +217,11 @@ class AboutScreen extends StatelessWidget {
   Widget _buildFeatureItem(BuildContext context, IconData icon, String text) {
     return ListTile(
       dense: true,
-      leading: Icon(icon, size: 20, color: Theme.of(context).colorScheme.primary),
+      leading: Icon(
+        icon,
+        size: 20,
+        color: Theme.of(context).colorScheme.primary,
+      ),
       title: Text(text, style: const TextStyle(fontSize: 14)),
     );
   }
@@ -214,17 +232,12 @@ class AboutScreen extends StatelessWidget {
       final Uri emailUri = Uri(
         scheme: 'mailto',
         path: email,
-        queryParameters: {
-          'subject': 'SmartScan Feedback',
-        },
+        queryParameters: {'subject': 'SmartScan Feedback'},
       );
-      
+
       final canLaunch = await canLaunchUrl(emailUri);
       if (canLaunch) {
-        await launchUrl(
-          emailUri,
-          mode: LaunchMode.externalApplication,
-        );
+        await launchUrl(emailUri, mode: LaunchMode.externalApplication);
       }
     } catch (e) {
       // 静默失败,不显示错误提示

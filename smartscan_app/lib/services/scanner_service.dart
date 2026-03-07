@@ -4,7 +4,7 @@ import '../models/scan_result.dart';
 import '../models/qr_type.dart';
 
 /// 扫描服务类
-/// 
+///
 /// 负责处理 QR 码和条码的扫描功能
 class ScannerService {
   MobileScannerController? _controller;
@@ -32,7 +32,7 @@ class ScannerService {
   /// 请求相机权限
   Future<bool> requestCameraPermission() async {
     final status = await Permission.camera.status;
-    
+
     if (status.isGranted) {
       return true;
     }
@@ -100,9 +100,7 @@ class ScannerService {
 
   /// 解析条码详细信息
   Map<String, dynamic>? _parseBarcode(Barcode barcode, QRType type) {
-    final data = <String, dynamic>{
-      'format': barcode.format.name,
-    };
+    final data = <String, dynamic>{'format': barcode.format.name};
 
     // 根据类型解析特定数据
     switch (type) {
@@ -138,9 +136,15 @@ class ScannerService {
       case QRType.contact:
         if (barcode.contactInfo != null) {
           data['name'] = barcode.contactInfo!.name?.formattedName;
-          data['phones'] = barcode.contactInfo!.phones.map((p) => p.number).toList();
-          data['emails'] = barcode.contactInfo!.emails.map((e) => e.address).toList();
-          data['addresses'] = barcode.contactInfo!.addresses.map((a) => a.addressLines).toList();
+          data['phones'] = barcode.contactInfo!.phones
+              .map((p) => p.number)
+              .toList();
+          data['emails'] = barcode.contactInfo!.emails
+              .map((e) => e.address)
+              .toList();
+          data['addresses'] = barcode.contactInfo!.addresses
+              .map((a) => a.addressLines)
+              .toList();
         }
         break;
 
