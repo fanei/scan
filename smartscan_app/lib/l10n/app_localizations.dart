@@ -907,6 +907,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We love you too! ❤️'**
   String get rateDialogStar5;
+
+  /// No description provided for @premium.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get premium;
+
+  /// No description provided for @premiumScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'SmartScan Pro'**
+  String get premiumScreen;
+
+  /// No description provided for @premiumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Full Power'**
+  String get premiumTitle;
+
+  /// No description provided for @premiumSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time purchase, lifetime access'**
+  String get premiumSubtitle;
+
+  /// No description provided for @premiumFeature1.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch Scan + CSV/TXT Export'**
+  String get premiumFeature1;
+
+  /// No description provided for @premiumFeature2.
+  ///
+  /// In en, this message translates to:
+  /// **'All QR Code Types (WiFi, Phone, SMS, Contact)'**
+  String get premiumFeature2;
+
+  /// No description provided for @premiumFeature3.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited History Records'**
+  String get premiumFeature3;
+
+  /// No description provided for @premiumFeature4.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom QR Code Colors & Styles'**
+  String get premiumFeature4;
+
+  /// No description provided for @premiumPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime Pro'**
+  String get premiumPrice;
+
+  /// No description provided for @premiumPriceSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time purchase · Lifetime access'**
+  String get premiumPriceSuffix;
+
+  /// No description provided for @premiumPurchaseButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade Now'**
+  String get premiumPurchaseButton;
+
+  /// No description provided for @premiumRestoreButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Purchase'**
+  String get premiumRestoreButton;
+
+  /// No description provided for @premiumAlreadyPurchased.
+  ///
+  /// In en, this message translates to:
+  /// **'You are a Pro user!'**
+  String get premiumAlreadyPurchased;
+
+  /// No description provided for @premiumAllUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'All features are unlocked'**
+  String get premiumAllUnlocked;
+
+  /// No description provided for @premiumProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing purchase...'**
+  String get premiumProcessing;
+
+  /// No description provided for @premiumPurchaseSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase successful! All features unlocked.'**
+  String get premiumPurchaseSuccess;
+
+  /// No description provided for @premiumPurchaseFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase failed. Please try again.'**
+  String get premiumPurchaseFailed;
+
+  /// No description provided for @premiumPurchaseCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase cancelled.'**
+  String get premiumPurchaseCancelled;
+
+  /// No description provided for @premiumRestoreSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase restored successfully!'**
+  String get premiumRestoreSuccess;
+
+  /// No description provided for @premiumRestoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'No previous purchase found.'**
+  String get premiumRestoreFailed;
+
+  /// No description provided for @premiumSecurePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure payment via Google Play'**
+  String get premiumSecurePayment;
+
+  /// No description provided for @premiumLockedFeature.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a Pro feature. Upgrade to unlock.'**
+  String get premiumLockedFeature;
+
+  /// No description provided for @premiumUpgradeToUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Pro to unlock'**
+  String get premiumUpgradeToUnlock;
+
+  /// No description provided for @freeHistoryLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Free version allows up to 50 history records'**
+  String get freeHistoryLimit;
+
+  /// No description provided for @proFeature.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro Feature'**
+  String get proFeature;
+
+  /// No description provided for @upgradeToPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Pro'**
+  String get upgradeToPro;
+
+  /// No description provided for @proActivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Activated'**
+  String get proActivated;
+
+  /// No description provided for @proActivatedDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'All features unlocked'**
+  String get proActivatedDesc;
 }
 
 class _AppLocalizationsDelegate

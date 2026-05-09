@@ -5,9 +5,11 @@ import 'package:provider/provider.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers/scan_provider.dart';
 import '../../providers/batch_scan_provider.dart';
+import '../../providers/premium_provider.dart';
 import '../../utils/formatters.dart';
 import 'scan_result_screen.dart';
 import '../batch_scan/batch_result_screen.dart';
+import '../premium/premium_screen.dart';
 
 /// 扫描页面
 class ScanScreen extends StatefulWidget {
@@ -383,6 +385,15 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
         // 退出批量模式
         _finishBatchScan(context.read<BatchScanProvider>());
       } else {
+        // 检查 Pro 状态
+        final isPro = context.read<PremiumProvider>().isPro;
+        if (!isPro) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const PremiumScreen()),
+          );
+          return;
+        }
         // 进入批量模式
         context.read<BatchScanProvider>().startBatchScan();
         _isBatchMode = true;

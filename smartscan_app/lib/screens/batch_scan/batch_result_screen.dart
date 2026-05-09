@@ -3,7 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers/batch_scan_provider.dart';
+import '../../providers/premium_provider.dart';
 import '../../utils/formatters.dart';
+import '../premium/premium_screen.dart';
 
 /// 批量扫描结果页面
 class BatchResultScreen extends StatelessWidget {
@@ -281,6 +283,13 @@ class BatchResultScreen extends StatelessWidget {
   ) async {
     final l10n = AppLocalizations.of(context)!;
 
+    // Pro 检查
+    final isPro = context.read<PremiumProvider>().isPro;
+    if (!isPro) {
+      _showProUpgradeDialog(context);
+      return;
+    }
+
     try {
       final filePath = await provider.exportToCSV();
       if (filePath != null && context.mounted) {
@@ -320,6 +329,13 @@ class BatchResultScreen extends StatelessWidget {
     BatchScanProvider provider,
   ) async {
     final l10n = AppLocalizations.of(context)!;
+
+    // Pro 检查
+    final isPro = context.read<PremiumProvider>().isPro;
+    if (!isPro) {
+      _showProUpgradeDialog(context);
+      return;
+    }
 
     try {
       final filePath = await provider.exportToTXT();
@@ -370,6 +386,35 @@ class BatchResultScreen extends StatelessWidget {
         ).showSnackBar(SnackBar(content: Text('${l10n.shareFailed}: $e')));
       }
     }
+  }
+
+  /// 显示 Pro 升级对话框
+  void _showProUpgradeDialog(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.proFeature),
+        content: Text(l10n.premiumLockedFeature),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () {
+              Navigator.pop(ctx);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const PremiumScreen()),
+              );
+            },
+            child: Text(l10n.premiumPurchaseButton),
+          ),
+        ],
+      ),
+    );
   }
 
   /// 退出批量扫描

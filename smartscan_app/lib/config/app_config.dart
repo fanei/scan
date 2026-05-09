@@ -24,6 +24,10 @@ class AppConfig {
   // GitHub 仓库 (可选)
   static const String githubRepo = 'https://github.com/fanei/scan';
 
+  // Pro / IAP 配置
+  static const String productId = 'smartscan_lifetime_pro';
+  static const int freeHistoryLimit = 50;
+
   // 评分弹窗配置
   static const int rateMinDaysBeforeFirstPrompt = 0; // 首次提示前最少使用天数（测试模式）
   static const int rateMinHoursBetweenPrompts = 0; // 两次提示间隔小时数（测试模式）

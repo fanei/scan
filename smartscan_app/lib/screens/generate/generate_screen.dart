@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers/generate_provider.dart';
+import '../../providers/premium_provider.dart';
 import '../../models/qr_type.dart';
 import '../../config/app_theme.dart';
 import '../../utils/validators.dart';
+import '../premium/premium_screen.dart';
 
 /// 生成页面
 class GenerateScreen extends StatefulWidget {
@@ -78,9 +80,16 @@ class _GenerateScreenState extends State<GenerateScreen> {
   }
 
   Widget _buildTypeSelector() {
-    return Consumer<GenerateProvider>(
-      builder: (context, provider, _) {
+    return Consumer2<GenerateProvider, PremiumProvider>(
+      builder: (context, provider, premium, _) {
         final l10n = AppLocalizations.of(context)!;
+        const freeTypes = [QRType.url, QRType.text];
+        const proTypes = [
+          QRType.wifi,
+          QRType.phone,
+          QRType.sms,
+          QRType.contact,
+        ];
 
         return Card(
           child: Padding(
@@ -95,28 +104,49 @@ class _GenerateScreenState extends State<GenerateScreen> {
                 const SizedBox(height: 12),
                 Wrap(
                   spacing: 8,
-                  children:
-                      [
-                        QRType.url,
-                        QRType.text,
-                        QRType.wifi,
-                        QRType.phone,
-                        QRType.sms,
-                        QRType.contact,
-                      ].map((type) {
-                        final isSelected = provider.selectedType == type;
-                        return ChoiceChip(
-                          label: Text(_getTypeDisplayName(context, type)),
-                          selected: isSelected,
-                          onSelected: (_) => provider.setSelectedType(type),
-                        );
-                      }).toList(),
+                  children: [
+                    ...freeTypes.map((type) {
+                      final isSelected = provider.selectedType == type;
+                      return ChoiceChip(
+                        label: Text(_getTypeDisplayName(context, type)),
+                        selected: isSelected,
+                        onSelected: (_) => provider.setSelectedType(type),
+                      );
+                    }),
+                    ...proTypes.map((type) {
+                      final isSelected = provider.selectedType == type;
+                      final isLocked = !premium.isPro;
+                      return ChoiceChip(
+                        label: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(_getTypeDisplayName(context, type)),
+                            if (isLocked) ...[
+                              const SizedBox(width: 4),
+                              const Icon(Icons.lock, size: 14),
+                            ],
+                          ],
+                        ),
+                        selected: isSelected,
+                        onSelected: isLocked
+                            ? (_) => _showProUpgradePrompt(context)
+                            : (_) => provider.setSelectedType(type),
+                      );
+                    }),
+                  ],
                 ),
               ],
             ),
           ),
         );
       },
+    );
+  }
+
+  void _showProUpgradePrompt(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const PremiumScreen()),
     );
   }
 

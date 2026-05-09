@@ -10,7 +10,8 @@ class AppConstants {
   static const String tableHistory = 'scan_history';
 
   // 历史记录限制
-  static const int maxHistoryItems = 1000; // 免费版最多保存 1000 条
+  static const int freeHistoryLimit = 50; // 免费版最多保存 50 条
+  static const int maxHistoryItems = 10000; // Pro 版理论上限
 
   // 扫描配置
   static const Duration scanDelay = Duration(milliseconds: 500);

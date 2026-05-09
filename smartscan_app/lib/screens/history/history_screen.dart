@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers/history_provider.dart';
+import '../../providers/premium_provider.dart';
 import '../../utils/formatters.dart';
 import '../../models/qr_type.dart';
 import '../../config/app_theme.dart';
+import '../../config/app_config.dart';
+import '../premium/premium_screen.dart';
 
 /// 历史记录页面
 class HistoryScreen extends StatefulWidget {
@@ -103,6 +106,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
             children: [
               // 类型筛选标签
               _buildTypeFilter(provider.history),
+
+              // 免费版限制提示横幅
+              _buildLimitBanner(),
 
               // 历史记录列表
               Expanded(
@@ -281,6 +287,54 @@ class _HistoryScreenState extends State<HistoryScreen> {
           );
         },
       ),
+    );
+  }
+
+  /// 构建免费版限制提示横幅
+  Widget _buildLimitBanner() {
+    return Consumer2<HistoryProvider, PremiumProvider>(
+      builder: (context, historyProvider, premium, _) {
+        if (premium.isPro) return const SizedBox.shrink();
+
+        final count = historyProvider.history.length;
+        final limit = AppConfig.freeHistoryLimit;
+
+        if (count >= limit - 5) {
+          return Container(
+            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFF3E0),
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: const Color(0xFFFFE0B2)),
+            ),
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.info_outline,
+                  color: Color(0xFFFF9800),
+                  size: 20,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    '免费版最多保存 $limit 条历史记录',
+                    style: const TextStyle(fontSize: 13),
+                  ),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const PremiumScreen()),
+                  ),
+                  child: const Text('升级 Pro'),
+                ),
+              ],
+            ),
+          );
+        }
+        return const SizedBox.shrink();
+      },
     );
   }
 

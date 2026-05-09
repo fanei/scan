@@ -7,7 +7,10 @@ import 'package:in_app_review/in_app_review.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers/locale_provider.dart';
 import '../../providers/history_provider.dart';
+import '../../providers/premium_provider.dart';
 import '../../config/app_config.dart';
+import '../../widgets/pro_badge.dart';
+import '../premium/premium_screen.dart';
 import 'privacy_policy_screen.dart';
 import 'about_screen.dart';
 import 'language_settings_screen.dart';
@@ -29,6 +32,50 @@ class SettingsScreen extends StatelessWidget {
             context,
             title: l10n.general,
             children: [
+              // Pro 入口
+              Consumer<PremiumProvider>(
+                builder: (context, premium, _) {
+                  if (premium.isPro) {
+                    return _buildTile(
+                      context,
+                      icon: Icons.workspace_premium,
+                      title: 'SmartScan Pro',
+                      subtitle: l10n.proActivatedDesc,
+                      trailing: const ProBadge(size: 24),
+                    );
+                  }
+                  return _buildTile(
+                    context,
+                    icon: Icons.workspace_premium,
+                    title: l10n.upgradeToPro,
+                    subtitle: l10n.premiumSubtitle,
+                    trailing: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFFFFD700), Color(0xFFFFA000)],
+                        ),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Text(
+                        'PRO',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const PremiumScreen()),
+                    ),
+                  );
+                },
+              ),
               Consumer<LocaleProvider>(
                 builder: (context, localeProvider, _) {
                   String currentLanguage;

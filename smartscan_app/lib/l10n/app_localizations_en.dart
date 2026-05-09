@@ -424,4 +424,90 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rateDialogStar5 => 'We love you too! ❤️';
+
+  @override
+  String get premium => 'Premium';
+
+  @override
+  String get premiumScreen => 'SmartScan Pro';
+
+  @override
+  String get premiumTitle => 'Unlock Full Power';
+
+  @override
+  String get premiumSubtitle => 'One-time purchase, lifetime access';
+
+  @override
+  String get premiumFeature1 => 'Batch Scan + CSV/TXT Export';
+
+  @override
+  String get premiumFeature2 => 'All QR Code Types (WiFi, Phone, SMS, Contact)';
+
+  @override
+  String get premiumFeature3 => 'Unlimited History Records';
+
+  @override
+  String get premiumFeature4 => 'Custom QR Code Colors & Styles';
+
+  @override
+  String get premiumPrice => 'Lifetime Pro';
+
+  @override
+  String get premiumPriceSuffix => 'One-time purchase · Lifetime access';
+
+  @override
+  String get premiumPurchaseButton => 'Upgrade Now';
+
+  @override
+  String get premiumRestoreButton => 'Restore Purchase';
+
+  @override
+  String get premiumAlreadyPurchased => 'You are a Pro user!';
+
+  @override
+  String get premiumAllUnlocked => 'All features are unlocked';
+
+  @override
+  String get premiumProcessing => 'Processing purchase...';
+
+  @override
+  String get premiumPurchaseSuccess =>
+      'Purchase successful! All features unlocked.';
+
+  @override
+  String get premiumPurchaseFailed => 'Purchase failed. Please try again.';
+
+  @override
+  String get premiumPurchaseCancelled => 'Purchase cancelled.';
+
+  @override
+  String get premiumRestoreSuccess => 'Purchase restored successfully!';
+
+  @override
+  String get premiumRestoreFailed => 'No previous purchase found.';
+
+  @override
+  String get premiumSecurePayment => 'Secure payment via Google Play';
+
+  @override
+  String get premiumLockedFeature =>
+      'This is a Pro feature. Upgrade to unlock.';
+
+  @override
+  String get premiumUpgradeToUnlock => 'Upgrade to Pro to unlock';
+
+  @override
+  String get freeHistoryLimit => 'Free version allows up to 50 history records';
+
+  @override
+  String get proFeature => 'Pro Feature';
+
+  @override
+  String get upgradeToPro => 'Upgrade to Pro';
+
+  @override
+  String get proActivated => 'Activated';
+
+  @override
+  String get proActivatedDesc => 'All features unlocked';
 }

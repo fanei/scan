@@ -3,7 +3,9 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import '../models/scan_result.dart';
 import '../services/scanner_service.dart';
 import '../services/database_service.dart';
+import '../services/iap_service.dart';
 import '../models/history_item.dart';
+import '../config/app_config.dart';
 
 /// 扫描状态管理
 class ScanProvider with ChangeNotifier {
@@ -83,8 +85,12 @@ class ScanProvider with ChangeNotifier {
         scanTime: result.timestamp,
       );
 
-      // 检查是否超过限制
-      if (await _databaseService.isHistoryFull()) {
+      // 检查是否超过限制（免费版 50 条，Pro 版 10000 条）
+      final isPro = await IAPService.instance.getLocalProStatus();
+      final count = await _databaseService.getHistoryCount();
+      final limit = isPro ? 10000 : AppConfig.freeHistoryLimit;
+
+      if (count >= limit) {
         await _databaseService.deleteOldestHistory();
       }
 

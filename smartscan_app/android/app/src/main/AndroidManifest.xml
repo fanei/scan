@@ -2,21 +2,15 @@
     <!-- 相机权限 -->
     <uses-permission android:name="android.permission.CAMERA" />
     
-    <!-- 存储权限 -->
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" 
+    <!-- 存储权限：仅用于将 QR 码图片保存到相册（Android 12 及以下） -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
                      android:maxSdkVersion="32" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
-                     android:maxSdkVersion="32" />
-    
-    <!-- Android 13+ 图片权限 -->
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
-    
-    <!-- Android 14+ 图片写入权限 -->
-    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
     
     <!-- 网络权限（用于 URL 打开） -->
     <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Google Play 应用内购买权限 -->
+    <uses-permission android:name="com.android.vending.BILLING" />
     
     <!-- 手电筒权限 -->
     <uses-feature android:name="android.hardware.camera" />

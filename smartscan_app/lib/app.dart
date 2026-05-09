@@ -9,6 +9,7 @@ import 'providers/history_provider.dart';
 import 'providers/batch_scan_provider.dart';
 import 'providers/locale_provider.dart';
 import 'providers/rate_app_provider.dart';
+import 'providers/premium_provider.dart';
 import 'screens/scan/scan_screen.dart';
 import 'screens/generate/generate_screen.dart';
 import 'screens/history/history_screen.dart';
@@ -30,6 +31,7 @@ class SmartScanApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => HistoryProvider()),
         ChangeNotifierProvider(create: (_) => BatchScanProvider()),
         ChangeNotifierProvider(create: (_) => RateAppProvider()..initialize()),
+        ChangeNotifierProvider(create: (_) => PremiumProvider()..initialize()),
       ],
       child: Consumer<LocaleProvider>(
         builder: (context, localeProvider, _) {

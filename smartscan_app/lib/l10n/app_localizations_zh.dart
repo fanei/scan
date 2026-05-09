@@ -418,4 +418,88 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get rateDialogStar5 => '太感谢了！❤️';
+
+  @override
+  String get premium => '高级版';
+
+  @override
+  String get premiumScreen => 'SmartScan Pro';
+
+  @override
+  String get premiumTitle => '解锁全部功能';
+
+  @override
+  String get premiumSubtitle => '一次购买，永久使用';
+
+  @override
+  String get premiumFeature1 => '批量扫描 + CSV/TXT 导出';
+
+  @override
+  String get premiumFeature2 => '全部 QR 码类型（WiFi、电话、短信、联系人）';
+
+  @override
+  String get premiumFeature3 => '历史记录无上限';
+
+  @override
+  String get premiumFeature4 => '自定义 QR 码颜色样式';
+
+  @override
+  String get premiumPrice => '终身 Pro';
+
+  @override
+  String get premiumPriceSuffix => '一次购买 · 永久使用';
+
+  @override
+  String get premiumPurchaseButton => '立即升级';
+
+  @override
+  String get premiumRestoreButton => '恢复购买';
+
+  @override
+  String get premiumAlreadyPurchased => '您已是 Pro 用户！';
+
+  @override
+  String get premiumAllUnlocked => '所有功能已解锁';
+
+  @override
+  String get premiumProcessing => '正在处理购买...';
+
+  @override
+  String get premiumPurchaseSuccess => '购买成功！所有功能已解锁。';
+
+  @override
+  String get premiumPurchaseFailed => '购买失败，请重试。';
+
+  @override
+  String get premiumPurchaseCancelled => '购买已取消。';
+
+  @override
+  String get premiumRestoreSuccess => '购买已恢复！';
+
+  @override
+  String get premiumRestoreFailed => '未找到之前的购买记录。';
+
+  @override
+  String get premiumSecurePayment => '通过 Google Play 安全支付';
+
+  @override
+  String get premiumLockedFeature => '此功能为 Pro 专属，升级即可解锁。';
+
+  @override
+  String get premiumUpgradeToUnlock => '升级 Pro 即可解锁';
+
+  @override
+  String get freeHistoryLimit => '免费版最多保存 50 条历史记录';
+
+  @override
+  String get proFeature => 'Pro 功能';
+
+  @override
+  String get upgradeToPro => '升级到 Pro';
+
+  @override
+  String get proActivated => '已激活';
+
+  @override
+  String get proActivatedDesc => '所有功能已解锁';
 }
